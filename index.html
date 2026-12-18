@@ -1,0 +1,2987 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rivayah — Grace in Every Thread</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9A7B45',
+        'on-accent': '#171717',
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'light-primary': '#141413',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2C2B29',
+        'light-on-primary-container': '#F3EFE6',
+        'light-secondary': '#5F5D57',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBE6DA',
+        'light-on-secondary-container': '#3A3833',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F3',
+        'light-on-background': '#141413',
+        'light-surface': '#FAF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE6',
+        'light-surface-container': '#EBE6DA',
+        'light-surface-container-high': '#E2DDD2',
+        'light-surface-container-highest': '#D8D2C5',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5F5D57',
+        'light-outline': '#7A766E',
+        'light-outline-variant': '#DDD7CA',
+        'light-inverse-surface': '#1C1B1A',
+        'light-inverse-on-surface': '#FAF8F3',
+        'dark-primary': '#FAF8F3',
+        'dark-on-primary': '#141413',
+        'dark-primary-container': '#2C2B29',
+        'dark-on-primary-container': '#FAF8F3',
+        'dark-secondary': '#C9C4B8',
+        'dark-on-secondary': '#1C1B1A',
+        'dark-secondary-container': '#3A3833',
+        'dark-on-secondary-container': '#EBE6DA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141413',
+        'dark-on-background': '#FAF8F3',
+        'dark-surface': '#141413',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1C1B1A',
+        'dark-surface-container': '#242321',
+        'dark-surface-container-high': '#2E2C2A',
+        'dark-surface-container-highest': '#383633',
+        'dark-on-surface': '#FAF8F3',
+        'dark-on-surface-variant': '#C9C4B8',
+        'dark-outline': '#948F84',
+        'dark-outline-variant': '#383633',
+        'dark-inverse-surface': '#FAF8F3',
+        'dark-inverse-on-surface': '#141413',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes rivayahMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .rivayah-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: rivayahMarquee 22s linear infinite;
+    }
+    .rivayah-marquee-track:hover,
+    .rivayah-marquee-track:focus-within {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rivayah-marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Storefront Column -->
+    <div class="flex-1 min-w-0 flex flex-col relative">
+
+      <!-- Top Utility & Brand Header -->
+      <header class="sticky top-0 z-40 md:static bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col items-center gap-2 sm:grid sm:grid-cols-3 sm:items-center sm:gap-4">
+          <!-- Social Links -->
+          <div class="order-2 sm:order-1 flex items-center justify-center sm:justify-start gap-2">
+            <a href="https://www.instagram.com/rivayah.official/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61596169345173" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+            </a>
+            <a href="https://www.tiktok.com/@rivayah.co" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"></path></svg>
+            </a>
+          </div>
+
+          <!-- Center Wordmark / Logo Upload -->
+          <div class="order-1 sm:order-2 flex flex-col items-center text-center gap-1 justify-self-center">
+            <img id="brandLogoImg" src="https://lh3.googleusercontent.com/aida/ALJJyrCsyv9GVjRGf2ujH6fMbiUkjpKqJ8Tj2G0EZkYGJ3OvZdaA8TQO0jfTuKP_nZgycd1ZD9Ala6o1DnskoidO5zz4Rkiag60Tka4NMnMQwA-PTQBE3aX4H6rNzT9UHy7XaRjLDXKSynAGF_khsUiEm6z8ZxQ6n2Ls9WHVwkRQcoctnkZJWhDEPMyG5DSQl13xGGt_jo4CqrLKnufAPJckDdXU4SReaT1K8N2ejLnOupkgvn-qKYj3" alt="Rivayah Logo" class="w-auto h-auto max-w-[155px] max-h-14 sm:max-w-[280px] sm:max-h-24 object-contain">
+            <span id="brandWordmark" hidden class="font-headline text-headline-md tracking-widest text-light-on-surface" data-design-text-token="headline-md">RIVAYAH</span>
+            <span id="brandTagline" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-sm">Grace in Every Thread</span>
+            <label data-edit-control class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload</span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Upload Logo</span>
+              <input id="headerLogoInput" type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <!-- Right Cart Action -->
+          <div class="hidden sm:flex sm:order-3 justify-self-end items-center">
+            <button id="headerCartBtn" type="button" aria-label="Open Order Cart" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Cart</span>
+              <span id="headerCartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating / Scrolling Announcement Strip (2nd Row Banner) -->
+        <div class="bg-light-primary text-light-on-primary py-2 overflow-hidden">
+          <div class="rivayah-marquee-track items-center gap-10">
+            <p id="announcementPrimary" data-editable="announcement" class="font-label text-label-sm uppercase tracking-widest whitespace-nowrap" data-design-text-token="label-sm">
+              Grace in Every Thread  •  Grace in Every Thread  •  Grace in Every Thread  •  Grace in Every Thread
+            </p>
+            <p id="announcementMirror" class="font-label text-label-sm uppercase tracking-widest whitespace-nowrap" aria-hidden="true" data-design-text-token="label-sm">
+              Grace in Every Thread  •  Grace in Every Thread  •  Grace in Every Thread  •  Grace in Every Thread
+            </p>
+          </div>
+          <script>
+            (function () {
+              var KEY = 'rivayah_shared_announcement_v1';
+              var CH = 'rivayah_announcement_channel';
+              var DEFAULT_TEXT = 'Grace in Every Thread \u2022 Grace in Every Thread \u2022 Grace in Every Thread \u2022 Grace in Every Thread';
+              var primary = document.getElementById('announcementPrimary');
+              var mirror = document.getElementById('announcementMirror');
+
+              function getAnnouncement() {
+                try {
+                  var saved = localStorage.getItem(KEY);
+                  if (saved && saved.trim()) {
+                    if (saved.indexOf('Heirloom Bridal Couture') !== -1 || saved.indexOf('Bridal & Festive Wear') !== -1) return DEFAULT_TEXT;
+                    return saved;
+                  }
+                } catch (e) {}
+                return DEFAULT_TEXT;
+              }
+
+              function applyAnnouncement(val, skipInput) {
+                var text = (val && val.trim()) ? val : DEFAULT_TEXT;
+                if (primary && primary.textContent !== text) primary.textContent = text;
+                if (mirror) mirror.textContent = text;
+                if (!skipInput) {
+                  var inp = document.getElementById('announcementInput');
+                  if (inp && inp.value !== text) inp.value = text;
+                }
+              }
+
+              function saveAnnouncement(val, skipInput) {
+                var text = (val && val.trim()) ? val : DEFAULT_TEXT;
+                try { localStorage.setItem(KEY, text); } catch (e) {}
+                applyAnnouncement(text, skipInput);
+                try {
+                  if (typeof BroadcastChannel !== 'undefined') {
+                    var bc = new BroadcastChannel(CH);
+                    bc.postMessage(text);
+                    bc.close();
+                  }
+                } catch (e) {}
+              }
+
+              applyAnnouncement(getAnnouncement(), false);
+
+              document.addEventListener('DOMContentLoaded', function () {
+                var current = getAnnouncement();
+                applyAnnouncement(current, false);
+                var inp = document.getElementById('announcementInput');
+                if (inp) {
+                  inp.value = current;
+                  inp.addEventListener('input', function () {
+                    saveAnnouncement(inp.value, true);
+                  });
+                }
+                if (primary) {
+                  primary.addEventListener('input', function () {
+                    saveAnnouncement(primary.textContent, false);
+                  });
+                }
+                var resetBtn = document.getElementById('resetEditorBtn');
+                if (resetBtn) {
+                  resetBtn.addEventListener('click', function () {
+                    try { localStorage.removeItem(KEY); } catch (e) {}
+                    applyAnnouncement(DEFAULT_TEXT, false);
+                    try {
+                      if (typeof BroadcastChannel !== 'undefined') {
+                        var bc = new BroadcastChannel(CH);
+                        bc.postMessage(DEFAULT_TEXT);
+                        bc.close();
+                      }
+                    } catch (e) {}
+                  });
+                }
+              });
+
+              window.addEventListener('storage', function (e) {
+                if (e.key === KEY) applyAnnouncement(getAnnouncement(), false);
+              });
+              try {
+                if (typeof BroadcastChannel !== 'undefined') {
+                  var bcListen = new BroadcastChannel(CH);
+                  bcListen.addEventListener('message', function (e) {
+                    applyAnnouncement(e.data || getAnnouncement(), false);
+                  });
+                }
+              } catch (e) {}
+            })();
+          </script>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+          <!-- Mobile Menu Bar -->
+          <div class="flex md:hidden items-center justify-between px-6 py-2.5">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface" data-design-text-token="label-md">Home</span>
+            <div class="flex items-center gap-2">
+              <button id="mobileCartBtn" type="button" aria-label="Open Order Cart" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Cart</span>
+                <span id="mobileCartCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-[10px] tabular-nums">0</span>
+              </button>
+              <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Toggle navigation menu" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+                <span id="mobileMenuIcon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Menu</span>
+              </button>
+            </div>
+          </div>
+          <!-- Mobile Collapsible Drawer -->
+          <ul id="mobileNavDrawer" hidden class="md:hidden border-t border-light-outline-variant px-6 py-3 flex flex-col gap-1">
+            <li><a href="../rivayah-home/RivayahHome.html" aria-current="page" class="block py-2.5 px-3 rounded-sm bg-light-surface-container-low font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Home</a></li>
+            <li><a href="../rivayah-about/RivayahAbout.html" class="block py-2.5 px-3 rounded-sm font-label text-label-lg uppercase text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface" data-design-text-token="label-lg">About Us</a></li>
+            <li><a href="../rivayah-catalogue/RivayahCatalogue.html" class="block py-2.5 px-3 rounded-sm font-label text-label-lg uppercase text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface" data-design-text-token="label-lg">Catalogue</a></li>
+            <li><a href="../rivayah-services/RivayahServices.html" class="block py-2.5 px-3 rounded-sm font-label text-label-lg uppercase text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface" data-design-text-token="label-lg">Services</a></li>
+            <li><a href="../rivayah-gallery/RivayahGallery.html" class="block py-2.5 px-3 rounded-sm font-label text-label-lg uppercase text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface" data-design-text-token="label-lg">Gallery</a></li>
+            <li><a data-nav-contact href="../rivayah-contact/RivayahContact.html" class="block py-2.5 px-3 rounded-sm font-label text-label-lg uppercase text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface" data-design-text-token="label-lg">Contact &amp; Orders</a></li>
+          </ul>
+          <!-- Desktop Horizontal Navigation -->
+          <ul class="hidden md:flex max-w-4xl mx-auto px-6 items-center justify-center gap-8">
+            <li>
+              <a href="../rivayah-home/RivayahHome.html" class="inline-block py-3.5 border-b-2 border-light-primary font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Home</a>
+            </li>
+            <li>
+              <a href="../rivayah-about/RivayahAbout.html" class="inline-block py-3.5 border-b-2 border-transparent font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About Us</a>
+            </li>
+            <li>
+              <a href="../rivayah-catalogue/RivayahCatalogue.html" class="inline-block py-3.5 border-b-2 border-transparent font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Catalogue</a>
+            </li>
+            <li>
+              <a href="../rivayah-services/RivayahServices.html" class="inline-block py-3.5 border-b-2 border-transparent font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+            </li>
+            <li>
+              <a href="../rivayah-gallery/RivayahGallery.html" class="inline-block py-3.5 border-b-2 border-transparent font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Gallery</a>
+            </li>
+            <li>
+              <a data-nav-contact href="../rivayah-contact/RivayahContact.html" class="inline-block py-3.5 border-b-2 border-transparent font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact &amp; Orders</a>
+            </li>
+          </ul>
+          <script>
+            (function () {
+              var btn = document.getElementById('mobileMenuBtn');
+              var drawer = document.getElementById('mobileNavDrawer');
+              var icon = document.getElementById('mobileMenuIcon');
+              if (btn && drawer) {
+                btn.addEventListener('click', function () {
+                  var open = drawer.hidden;
+                  drawer.hidden = !open;
+                  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                  if (icon) icon.textContent = open ? 'close' : 'menu';
+                });
+              }
+            })();
+          </script>
+        </nav>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1">
+        <!-- Hero Banner with Relocatable Text Block & Resize Handle -->
+        <section id="heroBannerSection" aria-label="Hero Banner" class="relative w-full min-h-[520px] overflow-hidden border-b border-light-outline-variant bg-light-surface-container-low">
+          <img id="heroBannerImg" src="https://lh3.googleusercontent.com/aida/ALJJyrBXLZcS38x8ebrVuRRv8oUz9R7RB7kKKcB1RGyuexV7ce9g_pinG_-efDdwvWg9gfpxelEEt_dtVb90kX7WRadkoyus52iPECkkiN1QNL_uK7DFLo47L9f9TPp30rwGLLIO2_9iIKSZo7Lbg-qCriXxJCa0qGgjaOW5XoHXN3H_TjRFcvNNlXTdEznmKTv1gffXClncBT87N3JOnEPmnmPOPROo_20FGDvryde6SGEYhqTloV0h" alt="Rivayah ivory silk and hand-embroidered couture fabric" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-light-surface/35"></div>
+
+          <!-- Upload Hero Photo Button -->
+          <label data-edit-control class="absolute bottom-4 right-4 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Upload Banner Photo</span>
+            <input id="heroPhotoInput" type="file" accept="image/*" class="sr-only">
+          </label>
+
+          <!-- Drag-to-Resize Banner Height Handle -->
+          <div id="heroResizeHandle" data-edit-control role="slider" tabindex="0" aria-label="Drag to resize banner height" aria-valuemin="280" aria-valuemax="900" aria-valuenow="520" title="Drag up or down to resize banner height" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-light-primary cursor-ns-resize select-none">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">height</span>
+            <span id="heroResizeLabel" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Resize Banner (520px)</span>
+          </div>
+
+          <!-- Hero Text & Detached CTA Container -->
+          <div id="heroStage" class="relative z-10 max-w-6xl mx-auto min-h-[360px] sm:min-h-[520px] p-4 sm:p-8 md:p-12 flex flex-col items-center justify-center gap-3 sm:gap-5">
+            <div id="heroTextBox" class="relative max-w-full bg-light-surface-container-lowest/95 border border-light-outline-variant rounded p-5 sm:p-8 flex flex-col gap-3 sm:gap-5 cursor-move transition-transform duration-surface-enter ease-surface-enter overflow-auto" style="width: 576px;">
+              <h1 id="heroTitleDisplay" data-editable="heroTitle" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+                Grace in Every Thread
+              </h1>
+
+              <p id="heroSubtitleDisplay" data-editable="heroSubtitle" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Every garment is cut with precision and finished by hand by women we train, under the supervision of skilled tailors by As Suffa Welfare Foundation, so your style helps a family and a child&#39;s education.
+              </p>
+
+              <!-- Bottom-Right Corner Resize Handle for Text Box -->
+              <button id="heroTextResizeHandle" data-edit-control type="button" aria-label="Drag to resize text box" title="Drag to resize text box" class="absolute bottom-1.5 right-1.5 w-6 h-6 inline-flex items-center justify-center rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:border-light-primary cursor-nwse-resize select-none">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_full</span>
+              </button>
+            </div>
+
+            <!-- Detached & Independently Relocatable Action Buttons -->
+            <div id="heroCtaBox" class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2 sm:p-3 rounded bg-light-surface-container-lowest/90 border border-light-outline-variant cursor-move transition-transform duration-surface-enter ease-surface-enter">
+              <span data-edit-control class="inline-flex items-center text-light-on-surface-variant pr-1" title="Drag buttons independently">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">drag_indicator</span>
+              </span>
+              <a href="#catalogue" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-sm bg-light-primary text-light-on-primary uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="font-label text-label-sm sm:text-label-lg" data-design-text-token="label-lg">Explore Catalogue</span>
+              </a>
+              <a href="https://wa.me/923112277696" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-primary uppercase tracking-widest hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="font-label text-label-sm sm:text-label-lg" data-design-text-token="label-lg">Book Stitching</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shop by Category -->
+        <section id="catalogue" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-16 flex flex-col gap-10">
+          <div class="flex flex-col items-center text-center gap-2">
+            <span data-editable="specialtiesEyebrow" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-lg">Our Specialties</span>
+            <h2 data-editable="specialtiesTitle" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Shop by Category
+            </h2>
+          </div>
+
+          <!-- Dynamic Category Grid -->
+          <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 items-stretch">
+            <!-- Populated by inline script -->
+          </div>
+        </section>
+
+        <!-- Mission & Vision Statements -->
+        <section id="missionVision" aria-label="Mission and Vision" class="border-t border-light-outline-variant bg-light-surface-container-low/50">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col gap-8 sm:gap-10">
+            <div class="flex flex-col items-center text-center gap-2">
+              <span data-editable="purposeEyebrow" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-lg">Our Purpose</span>
+              <h2 data-editable="purposeTitle" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Mission &amp; Vision
+              </h2>
+            </div>
+
+            <div id="missionVisionGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+              <!-- Mission Card -->
+              <article class="mission-vision-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 flex flex-col gap-3">
+                <div class="flex items-center gap-2 text-accent">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                  <span class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Our Mission</span>
+                </div>
+                <h3 id="missionTitleDisplay" data-editable="missionTitle" class="font-headline text-headline-sm sm:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Crafting Timeless Grace in Every Stitch
+                </h3>
+                <p id="missionBodyDisplay" data-editable="missionBody" class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed" data-design-text-token="body-md">
+                  To create jobs and empower women from underprivileged families through free training, fair pay, and dignified work, while delivering boutique-quality, made-to-measure clothing. Every order raises the standard for our customers and our artisans, and its profit funds the free education of the children of As Suffa School of Excellence.
+                </p>
+              </article>
+
+              <!-- Vision Card -->
+              <article class="mission-vision-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 flex flex-col gap-3">
+                <div class="flex items-center gap-2 text-accent">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Our Vision</span>
+                </div>
+                <h3 id="visionTitleDisplay" data-editable="visionTitle" class="font-headline text-headline-sm sm:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  A Modern House of Heritage Couture
+                </h3>
+                <p id="visionBodyDisplay" data-editable="visionBody" class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed" data-design-text-token="body-md">
+                  A self-sufficient community where women earn with pride, children learn without barriers, and opportunity reaches those who need it most.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Rivayah — Bespoke Stitching &amp; Made-to-Measure Wear
+          </p>
+          <div class="flex items-center gap-4">
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Ready for Google Sites Embed
+            </p>
+            <button id="toggleEditorBtn" type="button" aria-label="Open Admin Side Editor" class="font-body text-body-sm text-light-on-surface-variant/60 hover:text-light-on-surface underline-offset-4 hover:underline transition-colors cursor-pointer" data-design-text-token="body-sm">Admin</button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating WhatsApp Button -->
+      <a href="https://wa.me/923112277696" target="_blank" rel="noopener noreferrer" data-whatsapp-link aria-label="Chat on WhatsApp" class="sticky bottom-6 self-end mr-6 mb-6 z-30 inline-flex items-center justify-center w-12 h-12 rounded-full bg-success text-on-success hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chat</span>
+      </a>
+    </div>
+
+    <!-- Collapsible Side Admin / Page Editor -->
+    <aside id="sideEditor" hidden aria-label="Page Editor" class="w-full lg:w-[360px] shrink-0 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col">
+      <!-- Editor Header -->
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Page Editor</span>
+          <span id="saveStatusText" class="font-body text-body-sm text-success flex items-center gap-1" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm">Auto-saved</span>
+          </span>
+        </div>
+        <button id="closeEditorBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close panel" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Editor Controls -->
+      <div class="flex-1 p-6 flex flex-col gap-6 overflow-y-auto">
+
+        <!-- Auto-Save Mode Toggle -->
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-4 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Auto-Save Mode</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" id="autosave-desc" data-design-text-token="body-sm">Save changes automatically in embed</span>
+          </div>
+          <button id="autoSaveToggle" type="button" role="switch" aria-checked="true" aria-describedby="autosave-desc" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span id="autoSaveThumb" class="inline-block h-5 w-5 translate-x-5 rounded-full bg-light-surface-container-lowest transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- Direct On-Page Edit Toggle -->
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-4 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Direct On-Page Edit</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" id="directedit-desc" data-design-text-token="body-sm">Click any text on the page to edit</span>
+          </div>
+          <button id="directEditToggle" type="button" role="switch" aria-checked="true" aria-describedby="directedit-desc" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-success p-0.5 transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span id="directEditThumb" class="inline-block h-5 w-5 translate-x-5 rounded-full bg-light-surface-container-lowest transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- Floating Banner Text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 pb-5 border-b border-light-outline-variant">
+          <span class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Floating Banner Text</span>
+          <input id="announcementInput" type="text" value="Grace in Every Thread • Grace in Every Thread • Grace in Every Thread • Grace in Every Thread" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">
+        </label>
+
+        <!-- Font Sizes (All Pages) -->
+        <section class="flex flex-col gap-3 pb-5 border-b border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Font Sizes</h3>
+            <button id="resetFontScaleBtn" type="button" class="font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary underline-offset-4 hover:underline cursor-pointer">Reset</button>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Headings Size</span>
+              <span id="headingScaleValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">100%</span>
+            </div>
+            <input id="headingScaleSlider" type="range" min="80" max="140" step="5" value="100" class="w-full accent-light-primary cursor-pointer">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Body Text Size</span>
+              <span id="bodyScaleValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">100%</span>
+            </div>
+            <input id="bodyScaleSlider" type="range" min="80" max="140" step="5" value="100" class="w-full accent-light-primary cursor-pointer">
+          </div>
+        </section>
+
+        <!-- Banner Text Relocation & Copy -->
+        <section class="flex flex-col gap-3 pb-6 border-b border-light-outline-variant">
+          <h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Main Banner Text</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">
+            Pick a position below or drag the text card directly on the banner.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="Banner text placement">
+            <button type="button" data-pos="top-left" class="pos-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer">Top Left</button>
+            <button type="button" data-pos="center" class="pos-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-body text-body-sm cursor-pointer">Center</button>
+            <button type="button" data-pos="bottom-left" class="pos-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer">Bottom Left</button>
+            <button type="button" data-pos="bottom-right" class="pos-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer">Bottom Right</button>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Banner Height</span>
+              <span id="heroHeightValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">520px</span>
+            </div>
+            <input id="heroHeightSlider" type="range" min="280" max="900" step="10" value="520" class="w-full accent-light-primary cursor-pointer">
+            <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Banner height presets">
+              <button type="button" data-height="380" class="banner-height-btn px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">380px</button>
+              <button type="button" data-height="520" class="banner-height-btn px-2 py-1 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">520px</button>
+              <button type="button" data-height="680" class="banner-height-btn px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">680px</button>
+              <button type="button" data-height="820" class="banner-height-btn px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">820px</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tagline Font Size</span>
+              <span id="taglineFontSizeValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">11px</span>
+            </div>
+            <input id="taglineFontSizeSlider" type="range" min="9" max="24" step="1" value="11" class="w-full accent-light-primary cursor-pointer">
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Text Box Width</span>
+              <span id="heroBoxWidthValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">576px</span>
+            </div>
+            <input id="heroBoxWidthSlider" type="range" min="280" max="960" step="8" value="576" class="w-full accent-light-primary cursor-pointer">
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Text Box Height</span>
+              <span id="heroBoxHeightValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Auto</span>
+            </div>
+            <input id="heroBoxHeightSlider" type="range" min="180" max="640" step="8" value="260" class="w-full accent-light-primary cursor-pointer">
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 pt-1">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Banner Headline</span>
+            <input id="heroTitleInput" type="text" value="Grace in Every Thread" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Banner Subtitle</span>
+            <textarea id="heroSubtitleInput" rows="3" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">Every garment is cut with precision and finished by hand by women we train, under the supervision of skilled tailors by As Suffa Welfare Foundation, so your style helps a family and a child&#39;s education.</textarea>
+          </label>
+        </section>
+
+        <!-- Mission & Vision Editor -->
+        <section class="flex flex-col gap-3 pb-6 border-b border-light-outline-variant">
+          <h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Mission &amp; Vision</h3>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mission Title</span>
+            <input id="missionTitleInput" type="text" value="Crafting Timeless Grace in Every Stitch" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mission Statement</span>
+            <textarea id="missionBodyInput" rows="3" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">To create jobs and empower women from underprivileged families through free training, fair pay, and dignified work, while delivering boutique-quality, made-to-measure clothing. Every order raises the standard for our customers and our artisans, and its profit funds the free education of the children of As Suffa School of Excellence.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-1.5 pt-1">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Vision Title</span>
+            <input id="visionTitleInput" type="text" value="A Modern House of Heritage Couture" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Vision Statement</span>
+            <textarea id="visionBodyInput" rows="3" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">A self-sufficient community where women earn with pride, children learn without barriers, and opportunity reaches those who need it most.</textarea>
+          </label>
+        </section>
+
+        <!-- Card Size & Alignment Control -->
+        <section class="flex flex-col gap-3 pb-6 border-b border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">All Cards Size</h3>
+            <span id="cardSizeValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Small</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">
+            Adjust card size and alignment on the page.
+          </p>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Card size presets">
+            <button type="button" data-card-size="small" class="card-size-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm uppercase cursor-pointer">Small</button>
+            <button type="button" data-card-size="medium" class="card-size-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer">Medium</button>
+            <button type="button" data-card-size="large" class="card-size-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer">Large</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Alignment</span>
+            <span id="cardAlignValue" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Center</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Cards alignment">
+            <button type="button" data-card-align="left" class="card-align-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer">Left</button>
+            <button type="button" data-card-align="center" class="card-align-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm uppercase cursor-pointer">Center</button>
+            <button type="button" data-card-align="right" class="card-align-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer">Right</button>
+          </div>
+        </section>
+
+        <!-- Categories Add & Delete -->
+        <section class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Stitching Categories</h3>
+
+          <div class="flex flex-col gap-2">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">New Category</span>
+              <input id="newCategoryInput" type="text" placeholder="e.g. Velvet Winter" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-0">
+            </label>
+            <button id="addCategoryBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Add Category</span>
+            </button>
+          </div>
+
+          <div id="categoryEditorList" class="flex flex-col gap-2 pt-1">
+            <!-- Populated by inline script -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Editor Footer Actions -->
+      <div class="p-6 border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2.5">
+        <label class="flex flex-col gap-1 pb-1">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Editor Username</span>
+          <input id="editorUsernameInput" type="text" value="rivayah" placeholder="Set editor username" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1 pb-1">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Editor Access Password</span>
+          <input id="editorPasswordInput" type="password" value="rivayah2026" placeholder="Set editor password" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">
+        </label>
+        <button id="manualSaveBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-light-primary text-light-on-primary uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Changes</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copyEmbedBtn" type="button" class="px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container cursor-pointer">
+            Copy Embed Code
+          </button>
+          <button id="resetEditorBtn" type="button" class="px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-sm uppercase hover:bg-light-error-container cursor-pointer">
+            Reset Default
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script data-stitch-original-script="61e3d9138a490a02===../../uploads/whatsapp-image-2026-12-17-at-3-38-01-pm-0f5127.jpg|||08d244ea3ae6bd2f===../../uploads/image_cb57ccaa-97882e.jpg|||ca3112b7c21f6687===../../uploads/whatsapp-image-2026-12-15-at-5-05-04-pm-8c4438.jpg|||08d244ea3ae6bd2f===../../uploads/image_cb57ccaa-97882e.jpg|||e3506225bf36e6af===../../images/cat_festive_formals.jpg|||cdf9ffb2988451f9===../../images/rivayah-logo.png">
+    (function () {
+      var STORAGE_KEY = 'rivayah_home_editor_v1';
+      var defaultState = {
+        autoSave: true,
+        directEdit: false,
+        bannerPos: 'center',
+        bannerHeight: 520,
+        heroBoxWidth: 576,
+        heroBoxHeight: null,
+        cardSize: 'small',
+        cardAlign: 'center',
+        heroTitle: 'Grace in Every Thread',
+        heroSubtitle: 'Every garment is cut with precision and finished by hand by women we train, under the supervision of skilled tailors by As Suffa Welfare Foundation, so your style helps a family and a child\'s education.',
+        missionTitle: 'Crafting Timeless Grace in Every Stitch',
+        missionBody: 'To create jobs and empower women from underprivileged families through free training, fair pay, and dignified work, while delivering boutique-quality, made-to-measure clothing. Every order raises the standard for our customers and our artisans, and its profit funds the free education of the children of As Suffa School of Excellence.',
+        visionTitle: 'A Modern House of Heritage Couture',
+        visionBody: 'A self-sufficient community where women earn with pride, children learn without barriers, and opportunity reaches those who need it most.',
+        inlineTexts: {},
+        categories: [
+          {
+            id: 'stitching-services',
+            title: 'Stitching Services',
+            subtitle: 'Custom-tailored to your measure',
+            description: 'Precision cutting and hand-finished stitching crafted by our trained women artisans.',
+            image: 'https://lh3.googleusercontent.com/aida/ALJJyrDgL6pbrBWP2hw52VZjGWrQ7g5bjVN8t7pKgJHW6w9EDh3D9brbPPkHJ8FDA4JUEltUhKUZeoXRCn2iu7aILKQY07KdmcyPW6Gx7bEeSf3R70C9ft3lZtOycQP-4pKpshTBS7w2Y0TeRGkn6Xdh3Rq_5PwTJ8kBnE87jr1n6sbsKtKzPLEfW66tB60xbDHwcErPCcU_dy1yvC78q7-jOzpsuoJod2V5i4plGEnsqV-dU4FRhWDIKdFtXxs'
+          },
+          {
+            id: 'abaya',
+            title: 'Abaya',
+            subtitle: 'Custom-stitched modest wear',
+            description: 'Tailored in-house to your exact measurements with fine embroidery, clean seams, and graceful drape.',
+            image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqE_0qlvFyRAMl5dva3_iIt6C8mHPb33fHrfcbHBmYuidgtOIxQDr9I3XdhFafoxgCbqJ5h9bBwlwYAp0zQH7Z_qH2dQm1gV_jrzEaLSLnEja-pm2A4CSW9y692Re3BbADn94q14SoZAm7nuUA5YWJ7voL2EASsLO5txC36Pw8yb0J4EBU5kj1I04nwmgX6sxl_rYteQ3Z25eRf8899TXLlr7WqxE7FCAVIWocF8a4QjKl5Lxul8XgXIs'
+          },
+          {
+            id: 'handmade-gifts',
+            title: 'Handmade Gifts',
+            subtitle: 'Handcrafted everlasting bouquets',
+            description: 'Artisan floral and crochet bouquets wrapped with care for every special occasion.',
+            image: 'https://lh3.googleusercontent.com/aida/ALJJyrAbrd38-dm9rKErs37XdHQBsdcGTG0097gjn93-1jWDKtFlQrxMdkE4BLirbpFgphngPNWghi8IPBb0AHhA1tY5oSoss6lPbgBVPakcR35AISTkAGRDB2_goQJ0hUh5eHI5pZfm5-U6UCOtgxiRyjzPJM9J8h1iCqSars_v4zQFMY4gwJ76EH4Vq3E8ZUUB8Y3Yscfrp_ZPgQ4dKFGv8W3X1Cv-fIIRIIIkqKVuA1c2O7WyQyD7JsS3zwY'
+          }
+        ]
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.categories)) {
+              if (typeof parsed.directEdit !== 'boolean') parsed.directEdit = true;
+              if (!parsed.inlineTexts) parsed.inlineTexts = {};
+              if (typeof parsed.heroSubtitle !== 'string' || parsed.heroSubtitle.indexOf('From effortless everyday lawn pret') === 0) {
+                parsed.heroSubtitle = defaultState.heroSubtitle;
+              }
+              if (parsed.inlineTexts.heroSubtitle && parsed.inlineTexts.heroSubtitle.indexOf('From effortless everyday lawn pret') === 0) {
+                delete parsed.inlineTexts.heroSubtitle;
+              }
+              if (typeof parsed.missionTitle !== 'string') parsed.missionTitle = defaultState.missionTitle;
+              if (typeof parsed.missionBody !== 'string' || parsed.missionBody.indexOf('To preserve the artistry of Pakistani handwork') === 0) {
+                parsed.missionBody = defaultState.missionBody;
+              }
+              if (typeof parsed.visionTitle !== 'string') parsed.visionTitle = defaultState.visionTitle;
+              if (typeof parsed.visionBody !== 'string' || parsed.visionBody.indexOf('To become the most trusted bespoke atelier') === 0) {
+                parsed.visionBody = defaultState.visionBody;
+              }
+              if (parsed.inlineTexts.missionBody && parsed.inlineTexts.missionBody.indexOf('To preserve the artistry of Pakistani handwork') === 0) {
+                delete parsed.inlineTexts.missionBody;
+              }
+              if (parsed.inlineTexts.visionBody && parsed.inlineTexts.visionBody.indexOf('To become the most trusted bespoke atelier') === 0) {
+                delete parsed.inlineTexts.visionBody;
+              }
+              if (!parsed.categoriesMigratedV1) {
+                parsed.categories = JSON.parse(JSON.stringify(defaultState.categories));
+                if (parsed.inlineTexts.specialtiesTitle && parsed.inlineTexts.specialtiesTitle.indexOf('Stitching Category') !== -1) {
+                  delete parsed.inlineTexts.specialtiesTitle;
+                }
+                parsed.categoriesMigratedV1 = true;
+                parsed.abayaUpdatedV1 = true;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (err) {}
+              } else if (!parsed.abayaUpdatedV1) {
+                parsed.categories = parsed.categories.map(function (c) {
+                  if (c && c.id === 'abaya') {
+                    return Object.assign({}, c, {
+                      subtitle: 'Custom-stitched modest wear',
+                      description: 'Tailored in-house to your exact measurements with fine embroidery, clean seams, and graceful drape.',
+                      image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqE_0qlvFyRAMl5dva3_iIt6C8mHPb33fHrfcbHBmYuidgtOIxQDr9I3XdhFafoxgCbqJ5h9bBwlwYAp0zQH7Z_qH2dQm1gV_jrzEaLSLnEja-pm2A4CSW9y692Re3BbADn94q14SoZAm7nuUA5YWJ7voL2EASsLO5txC36Pw8yb0J4EBU5kj1I04nwmgX6sxl_rYteQ3Z25eRf8899TXLlr7WqxE7FCAVIWocF8a4QjKl5Lxul8XgXIs'
+                    });
+                  }
+                  return c;
+                });
+                parsed.abayaUpdatedV1 = true;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (err) {}
+              }
+              if (!parsed.cardSize) parsed.cardSize = 'small';
+              if (!parsed.cardAlign) parsed.cardAlign = 'center';
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      var state = loadState();
+      var dirty = false;
+
+      var heroBannerSection = document.getElementById('heroBannerSection');
+      var heroResizeHandle = document.getElementById('heroResizeHandle');
+      var heroResizeLabel = document.getElementById('heroResizeLabel');
+      var heroHeightSlider = document.getElementById('heroHeightSlider');
+      var heroHeightValue = document.getElementById('heroHeightValue');
+      var bannerHeightButtons = document.querySelectorAll('.banner-height-btn');
+      var heroStage = document.getElementById('heroStage');
+      var heroTextBox = document.getElementById('heroTextBox');
+      var heroCtaBox = document.getElementById('heroCtaBox');
+      var heroTextResizeHandle = document.getElementById('heroTextResizeHandle');
+      var heroBoxWidthSlider = document.getElementById('heroBoxWidthSlider');
+      var heroBoxWidthValue = document.getElementById('heroBoxWidthValue');
+      var heroBoxHeightSlider = document.getElementById('heroBoxHeightSlider');
+      var heroBoxHeightValue = document.getElementById('heroBoxHeightValue');
+      var heroTitleDisplay = document.getElementById('heroTitleDisplay');
+      var heroSubtitleDisplay = document.getElementById('heroSubtitleDisplay');
+      var heroTitleInput = document.getElementById('heroTitleInput');
+      var heroSubtitleInput = document.getElementById('heroSubtitleInput');
+      var missionTitleDisplay = document.getElementById('missionTitleDisplay');
+      var missionBodyDisplay = document.getElementById('missionBodyDisplay');
+      var visionTitleDisplay = document.getElementById('visionTitleDisplay');
+      var visionBodyDisplay = document.getElementById('visionBodyDisplay');
+      var missionTitleInput = document.getElementById('missionTitleInput');
+      var missionBodyInput = document.getElementById('missionBodyInput');
+      var visionTitleInput = document.getElementById('visionTitleInput');
+      var visionBodyInput = document.getElementById('visionBodyInput');
+      var categoryGrid = document.getElementById('categoryGrid');
+      var categoryEditorList = document.getElementById('categoryEditorList');
+      var newCategoryInput = document.getElementById('newCategoryInput');
+      var addCategoryBtn = document.getElementById('addCategoryBtn');
+      var autoSaveToggle = document.getElementById('autoSaveToggle');
+      var autoSaveThumb = document.getElementById('autoSaveThumb');
+      var directEditToggle = document.getElementById('directEditToggle');
+      var directEditThumb = document.getElementById('directEditThumb');
+      var manualSaveBtn = document.getElementById('manualSaveBtn');
+      var saveStatusText = document.getElementById('saveStatusText');
+      var sideEditor = document.getElementById('sideEditor');
+      var toggleEditorBtn = document.getElementById('toggleEditorBtn');
+      var closeEditorBtn = document.getElementById('closeEditorBtn');
+      var copyEmbedBtn = document.getElementById('copyEmbedBtn');
+      var resetEditorBtn = document.getElementById('resetEditorBtn');
+      var posButtons = document.querySelectorAll('.pos-btn');
+
+      function persistState(force) {
+        if (!state.autoSave && !force) {
+          dirty = true;
+          saveStatusText.className = 'font-body text-body-sm text-accent flex items-center gap-1';
+          saveStatusText.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_note</span><span data-design-text-token="body-sm">Unsaved changes</span>';
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        dirty = false;
+        saveStatusText.className = 'font-body text-body-sm text-success flex items-center gap-1';
+        saveStatusText.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span><span data-design-text-token="body-sm">' + (state.autoSave ? 'Auto-saved' : 'Saved') + '</span>';
+      }
+
+      function applyDirectEditMode() {
+        document.querySelectorAll('[data-editable]').forEach(function (el) {
+          if (state.directEdit) {
+            el.setAttribute('contenteditable', 'true');
+            el.classList.add('outline-dashed', 'outline-1', 'outline-light-outline-variant', 'hover:outline-light-primary', 'focus:outline-light-primary', 'rounded-sm');
+          } else {
+            el.removeAttribute('contenteditable');
+            el.classList.remove('outline-dashed', 'outline-1', 'outline-light-outline-variant', 'hover:outline-light-primary', 'focus:outline-light-primary', 'rounded-sm');
+          }
+        });
+      }
+
+      function bindDirectEditable(el) {
+        if (el.dataset.boundDirect) return;
+        el.dataset.boundDirect = '1';
+        el.addEventListener('input', function () {
+          var key = el.getAttribute('data-editable');
+          var val = el.textContent;
+          if (key === 'heroTitle') {
+            state.heroTitle = val;
+            heroTitleInput.value = val;
+          } else if (key === 'heroSubtitle') {
+            state.heroSubtitle = val;
+            heroSubtitleInput.value = val;
+          } else {
+            state.inlineTexts[key] = val;
+          }
+          persistState(false);
+        });
+      }
+
+      function applyBannerPosition(pos) {
+        state.bannerPos = pos;
+        heroTextBox.style.transform = '';
+        if (heroCtaBox) heroCtaBox.style.transform = '';
+        heroStage.classList.remove('items-start', 'items-center', 'items-end', 'justify-start', 'justify-center', 'justify-end');
+        if (pos === 'top-left') {
+          heroStage.classList.add('items-start', 'justify-start');
+        } else if (pos === 'bottom-left') {
+          heroStage.classList.add('items-end', 'justify-start');
+        } else if (pos === 'bottom-right') {
+          heroStage.classList.add('items-end', 'justify-end');
+        } else {
+          heroStage.classList.add('items-center', 'justify-center');
+        }
+        posButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-pos') === pos;
+          btn.className = active
+            ? 'pos-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-body text-body-sm cursor-pointer'
+            : 'pos-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer';
+        });
+      }
+
+      function mapHomeCategoryToCatalogueFilter(title) {
+        var t = (title || '').trim().toLowerCase();
+        if (t.indexOf('gift') !== -1 || t.indexOf('handmade') !== -1) return 'Handmade Gifts';
+        if (t.indexOf('abaya') !== -1) return 'Abaya';
+        if (t.indexOf('stitch') !== -1) return 'Stitching Services';
+        if (t.indexOf('lawn') !== -1 || t.indexOf('pret') !== -1) return 'Lawn Pret';
+        if (t.indexOf('bridal') !== -1) return 'Bridal Couture';
+        if (t.indexOf('festive') !== -1 || t.indexOf('formal') !== -1) return 'Festive Formals';
+        return (title || 'All').trim();
+      }
+
+      var cardSizeButtons = document.querySelectorAll('.card-size-btn');
+      var cardSizeValue = document.getElementById('cardSizeValue');
+      var cardAlignButtons = document.querySelectorAll('.card-align-btn');
+      var cardAlignValue = document.getElementById('cardAlignValue');
+
+      function getAlignClasses(align) {
+        if (align === 'left') {
+          return {
+            label: 'Left',
+            justify: 'justify-start',
+            text: 'text-left',
+            items: 'items-start',
+            header: 'flex flex-col items-start text-left gap-2',
+            cta: 'mt-auto pt-2 inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider text-light-primary'
+          };
+        }
+        if (align === 'right') {
+          return {
+            label: 'Right',
+            justify: 'justify-end',
+            text: 'text-right',
+            items: 'items-end',
+            header: 'flex flex-col items-end text-right gap-2',
+            cta: 'mt-auto pt-2 inline-flex items-center justify-end gap-1 font-label text-label-sm uppercase tracking-wider text-light-primary'
+          };
+        }
+        return {
+          label: 'Center',
+          justify: 'justify-center',
+          text: 'text-center',
+          items: 'items-center',
+          header: 'flex flex-col items-center text-center gap-2',
+          cta: 'mt-auto pt-2 inline-flex items-center justify-center gap-1 font-label text-label-sm uppercase tracking-wider text-light-primary'
+        };
+      }
+
+      function getCardSizeConfig(size, align) {
+        var ac = getAlignClasses(align || state.cardAlign || 'center');
+        if (size === 'large') {
+          return {
+            label: 'Large',
+            gridClass: 'flex flex-wrap items-stretch gap-4 sm:gap-6 ' + ac.justify,
+            cardWidth: 'w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-1rem)]',
+            imgClass: 'relative h-56 sm:h-64 w-full bg-light-surface-container-low overflow-hidden',
+            bodyClass: 'p-4 sm:p-6 flex flex-col gap-1.5 sm:gap-2 flex-1 ' + ac.text + ' ' + ac.items,
+            mvClass: 'mission-vision-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 flex flex-col gap-3 ' + ac.text + ' ' + ac.items,
+            align: ac
+          };
+        }
+        if (size === 'medium') {
+          return {
+            label: 'Medium',
+            gridClass: 'flex flex-wrap items-stretch gap-3 sm:gap-6 ' + ac.justify,
+            cardWidth: 'w-[calc(50%-0.375rem)] md:w-[calc(33.333%-1rem)]',
+            imgClass: 'relative h-44 sm:h-52 w-full bg-light-surface-container-low overflow-hidden',
+            bodyClass: 'p-3.5 sm:p-5 flex flex-col gap-1 sm:gap-2 flex-1 ' + ac.text + ' ' + ac.items,
+            mvClass: 'mission-vision-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-7 flex flex-col gap-3 ' + ac.text + ' ' + ac.items,
+            align: ac
+          };
+        }
+        return {
+          label: 'Small',
+          gridClass: 'flex flex-wrap items-stretch gap-3 sm:gap-4 ' + ac.justify,
+          cardWidth: 'w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(25%-0.75rem)]',
+          imgClass: 'relative h-32 sm:h-40 w-full bg-light-surface-container-low overflow-hidden',
+          bodyClass: 'p-3 sm:p-4 flex flex-col gap-1 flex-1 ' + ac.text + ' ' + ac.items,
+          mvClass: 'mission-vision-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 flex flex-col gap-2.5 ' + ac.text + ' ' + ac.items,
+          align: ac
+        };
+      }
+
+      function applyCardSize(size, broadcastChange) {
+        var valid = (size === 'medium' || size === 'large') ? size : 'small';
+        state.cardSize = valid;
+        var cfg = getCardSizeConfig(valid, state.cardAlign || 'center');
+        if (categoryGrid) categoryGrid.className = cfg.gridClass;
+        if (cardSizeValue) cardSizeValue.textContent = cfg.label;
+        document.querySelectorAll('.mission-vision-card').forEach(function (el) {
+          el.className = cfg.mvClass;
+        });
+        cardSizeButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-card-size') === valid;
+          btn.className = active
+            ? 'card-size-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm uppercase cursor-pointer'
+            : 'card-size-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer';
+        });
+        try {
+          localStorage.setItem('rivayah_card_size_v1', valid);
+          if (broadcastChange && typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_card_size_channel');
+            bc.postMessage({ size: valid });
+            bc.close();
+          }
+        } catch (err) {}
+      }
+
+      function applyCardAlign(align) {
+        var valid = (align === 'left' || align === 'right') ? align : 'center';
+        state.cardAlign = valid;
+        var cfg = getCardSizeConfig(state.cardSize || 'small', valid);
+        if (categoryGrid) categoryGrid.className = cfg.gridClass;
+        if (cardAlignValue) cardAlignValue.textContent = cfg.align.label;
+        var catHeader = document.querySelector('#catalogue > div:first-child');
+        if (catHeader) catHeader.className = cfg.align.header;
+        var mvHeader = document.querySelector('#missionVision > div > div:first-child');
+        if (mvHeader) mvHeader.className = cfg.align.header;
+        document.querySelectorAll('.mission-vision-card').forEach(function (el) {
+          el.className = cfg.mvClass;
+        });
+        cardAlignButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-card-align') === valid;
+          btn.className = active
+            ? 'card-align-btn px-3 py-2 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm uppercase cursor-pointer'
+            : 'card-align-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container-low cursor-pointer';
+        });
+      }
+
+      cardSizeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyCardSize(btn.getAttribute('data-card-size'), true);
+          renderCategories();
+          persistState(false);
+        });
+      });
+
+      cardAlignButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyCardAlign(btn.getAttribute('data-card-align'));
+          renderCategories();
+          persistState(false);
+        });
+      });
+
+      function renderCategories() {
+        var cfg = getCardSizeConfig(state.cardSize || 'small', state.cardAlign || 'center');
+        if (categoryGrid) categoryGrid.className = cfg.gridClass;
+        categoryGrid.innerHTML = '';
+        categoryEditorList.innerHTML = '';
+
+        if (state.categories.length === 0) {
+          categoryGrid.innerHTML = '<div class="w-full p-8 text-center rounded bg-light-surface-container-low border border-light-outline-variant"><p class="font-body text-xs sm:text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No categories yet. Use the Side Editor to add your first stitching category.</p></div>';
+        }
+
+        state.categories.forEach(function (cat) {
+          var targetFilter = mapHomeCategoryToCatalogueFilter(cat.title);
+          var targetHref = '../rivayah-catalogue/RivayahCatalogue.html?category=' + encodeURIComponent(targetFilter);
+
+          var card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-interactive');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = cfg.cardWidth + ' group relative flex flex-col rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change';
+          card.innerHTML =
+            '<a href="' + targetHref + '" class="cat-nav-link flex flex-col h-full flex-1 no-underline text-inherit cursor-pointer">' +
+              '<div class="' + cfg.imgClass + '">' +
+                '<img src="' + cat.image + '" alt="' + cat.title + '" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">' +
+              '</div>' +
+              '<div class="' + cfg.bodyClass + '">' +
+                '<header class="w-full">' +
+                  '<h3 data-editable="cat-title-' + cat.id + '" class="font-headline text-[14px] leading-snug sm:text-title-md text-light-on-surface" data-design-text-token="headline-sm">' + cat.title + '</h3>' +
+                  '<p data-editable="cat-sub-' + cat.id + '" class="font-body text-xs text-light-on-surface-variant" data-design-text-token="body-sm">' + cat.subtitle + '</p>' +
+                '</header>' +
+                '<p data-editable="cat-desc-' + cat.id + '" class="font-body text-xs text-light-on-surface-variant line-clamp-2 w-full" data-design-text-token="body-md">' + cat.description + '</p>' +
+                '<span class="' + cfg.align.cta + '" data-design-text-token="label-sm">' +
+                  '<span>View in Catalogue</span>' +
+                  '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>' +
+                '</span>' +
+              '</div>' +
+            '</a>' +
+            '<label data-edit-control class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">' +
+              '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">add_a_photo</span>' +
+              '<span class="font-label text-[10px] uppercase" data-design-text-token="label-sm">Upload</span>' +
+              '<input type="file" accept="image/*" class="cat-photo-input sr-only">' +
+            '</label>';
+
+          var navLink = card.querySelector('.cat-nav-link');
+          var tEl = card.querySelector('h3');
+          var sEl = card.querySelector('header p');
+          var dEl = card.querySelector('[data-editable^="cat-desc-"]');
+          var imgEl = card.querySelector('img');
+          var fileInput = card.querySelector('.cat-photo-input');
+
+          function syncSelectedCategory() {
+            var currentFilter = mapHomeCategoryToCatalogueFilter(cat.title);
+            navLink.setAttribute('href', '../rivayah-catalogue/RivayahCatalogue.html?category=' + encodeURIComponent(currentFilter));
+            try { localStorage.setItem('rivayah_selected_category_v1', currentFilter); } catch (err) {}
+            try {
+              if (window.BroadcastChannel) {
+                var catBc = new BroadcastChannel('rivayah_category_channel');
+                catBc.postMessage(currentFilter);
+                catBc.close();
+              }
+            } catch (err) {}
+          }
+
+          navLink.addEventListener('click', function (e) {
+            if (state.directEdit && e.target && e.target.closest && e.target.closest('[data-editable]')) {
+              e.preventDefault();
+              return;
+            }
+            syncSelectedCategory();
+          });
+
+          tEl.addEventListener('input', function () {
+            cat.title = tEl.textContent;
+            var updatedFilter = mapHomeCategoryToCatalogueFilter(cat.title);
+            navLink.setAttribute('href', '../rivayah-catalogue/RivayahCatalogue.html?category=' + encodeURIComponent(updatedFilter));
+            renderCategoryEditorRows();
+            persistState(false);
+          });
+          sEl.addEventListener('input', function () { cat.subtitle = sEl.textContent; renderCategoryEditorRows(); persistState(false); });
+          dEl.addEventListener('input', function () { cat.description = dEl.textContent; persistState(false); });
+          fileInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              cat.image = ev.target.result;
+              imgEl.src = cat.image;
+              persistState(false);
+            };
+            reader.readAsDataURL(file);
+          });
+
+          categoryGrid.appendChild(card);
+        });
+
+        renderCategoryEditorRows();
+        applyDirectEditMode();
+      }
+
+      function renderCategoryEditorRows() {
+        categoryEditorList.innerHTML = '';
+        state.categories.forEach(function (cat) {
+          var row = document.createElement('article');
+          row.setAttribute('data-component-id', 'card-action');
+          row.setAttribute('data-component-type', 'card');
+          row.setAttribute('data-component-variant', 'action');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant';
+          row.innerHTML =
+            '<div class="min-w-0">' +
+              '<h4 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">' + cat.title + '</h4>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">' + cat.subtitle + '</p>' +
+            '</div>' +
+            '<button type="button" aria-label="Delete ' + cat.title + '" class="delete-cat-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-error hover:bg-light-error-container transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+            '</button>';
+          row.querySelector('.delete-cat-btn').addEventListener('click', function () {
+            state.categories = state.categories.filter(function (c) { return c.id !== cat.id; });
+            renderCategories();
+            persistState(false);
+          });
+          categoryEditorList.appendChild(row);
+        });
+      }
+
+      function syncSwitchUI(btn, thumb, active) {
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.remove('bg-light-outline');
+          btn.classList.add('bg-success');
+          thumb.classList.add('translate-x-5');
+          thumb.classList.remove('translate-x-0');
+        } else {
+          btn.classList.remove('bg-success');
+          btn.classList.add('bg-light-outline');
+          thumb.classList.remove('translate-x-5');
+          thumb.classList.add('translate-x-0');
+        }
+      }
+
+      posButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyBannerPosition(btn.getAttribute('data-pos'));
+          persistState(false);
+        });
+      });
+
+      heroTitleInput.addEventListener('input', function () {
+        state.heroTitle = heroTitleInput.value || 'Rivayah';
+        heroTitleDisplay.textContent = state.heroTitle;
+        persistState(false);
+      });
+
+      heroSubtitleInput.addEventListener('input', function () {
+        state.heroSubtitle = heroSubtitleInput.value;
+        heroSubtitleDisplay.textContent = state.heroSubtitle;
+        persistState(false);
+      });
+
+      addCategoryBtn.addEventListener('click', function () {
+        var name = newCategoryInput.value.trim();
+        if (!name) return;
+        var id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now();
+        state.categories.push({
+          id: id,
+          title: name,
+          subtitle: 'Custom tailored collection',
+          description: 'Crafted to order with hand-finished details and bespoke fit.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCIAL2H6P_ZNQubQlNsV2ij3W3bCDWD-y1GlqaeNrg0a-R_eoVl8aAWVOkikxPOsyKzVmiO3bpIX3dNgDKtwmvpnld-vbJptxv_zkAe26k80BHTY_0U_siRCl6KuYa4S4Gyr7Ghtp9WT5e1uB8ZLvVozL8A8d1kdDsOX_GEHgJS_RMeU-WJADynTPB7cIXkiysBtUBWm4qNKQsYqo9_qMXVdJs2Suy231nqLVCdUiRAsECwGcWpV9RCzj9HfBQ'
+        });
+        newCategoryInput.value = '';
+        renderCategories();
+        persistState(false);
+      });
+
+      autoSaveToggle.addEventListener('click', function () {
+        state.autoSave = !state.autoSave;
+        syncSwitchUI(autoSaveToggle, autoSaveThumb, state.autoSave);
+        if (state.autoSave && dirty) persistState(true);
+      });
+
+      directEditToggle.addEventListener('click', function () {
+        state.directEdit = !state.directEdit;
+        syncSwitchUI(directEditToggle, directEditThumb, state.directEdit);
+        applyDirectEditMode();
+        persistState(false);
+      });
+
+      manualSaveBtn.addEventListener('click', function () {
+        persistState(true);
+      });
+
+      toggleEditorBtn.addEventListener('click', function () {
+        sideEditor.hidden = !sideEditor.hidden;
+      });
+
+      closeEditorBtn.addEventListener('click', function () {
+        sideEditor.hidden = true;
+      });
+
+      copyEmbedBtn.addEventListener('click', function () {
+        copyEmbedBtn.textContent = 'Copied!';
+        setTimeout(function () { copyEmbedBtn.textContent = 'Copy Embed Code'; }, 1500);
+      });
+
+      resetEditorBtn.addEventListener('click', function () {
+        state = JSON.parse(JSON.stringify(defaultState));
+        heroTitleInput.value = state.heroTitle;
+        heroSubtitleInput.value = state.heroSubtitle;
+        heroTitleDisplay.textContent = state.heroTitle;
+        heroSubtitleDisplay.textContent = state.heroSubtitle;
+        if (missionTitleInput) missionTitleInput.value = state.missionTitle;
+        if (missionBodyInput) missionBodyInput.value = state.missionBody;
+        if (visionTitleInput) visionTitleInput.value = state.visionTitle;
+        if (visionBodyInput) visionBodyInput.value = state.visionBody;
+        if (missionTitleDisplay) missionTitleDisplay.textContent = state.missionTitle;
+        if (missionBodyDisplay) missionBodyDisplay.textContent = state.missionBody;
+        if (visionTitleDisplay) visionTitleDisplay.textContent = state.visionTitle;
+        if (visionBodyDisplay) visionBodyDisplay.textContent = state.visionBody;
+        applyBannerPosition(state.bannerPos);
+        applyBannerHeight(state.bannerHeight);
+        applyHeroBoxSize(state.heroBoxWidth, state.heroBoxHeight);
+        applyCardSize(state.cardSize, true);
+        applyCardAlign(state.cardAlign);
+        syncSwitchUI(autoSaveToggle, autoSaveThumb, state.autoSave);
+        syncSwitchUI(directEditToggle, directEditThumb, state.directEdit);
+        renderCategories();
+        persistState(true);
+      });
+
+      function applyBannerHeight(h) {
+        var clamped = Math.max(280, Math.min(900, Math.round(Number(h) || 520)));
+        state.bannerHeight = clamped;
+        if (heroBannerSection) heroBannerSection.style.minHeight = clamped + 'px';
+        if (heroStage) heroStage.style.minHeight = clamped + 'px';
+        if (heroResizeHandle) heroResizeHandle.setAttribute('aria-valuenow', String(clamped));
+        if (heroResizeLabel) heroResizeLabel.textContent = 'Resize Banner (' + clamped + 'px)';
+        if (heroHeightSlider) heroHeightSlider.value = String(clamped);
+        if (heroHeightValue) heroHeightValue.textContent = clamped + 'px';
+        bannerHeightButtons.forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-height')) === clamped;
+          btn.className = active
+            ? 'banner-height-btn px-2 py-1 rounded-sm border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer'
+            : 'banner-height-btn px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer';
+        });
+      }
+
+      if (heroHeightSlider) {
+        heroHeightSlider.addEventListener('input', function () {
+          applyBannerHeight(heroHeightSlider.value);
+          persistState(false);
+        });
+      }
+
+      bannerHeightButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyBannerHeight(btn.getAttribute('data-height'));
+          persistState(false);
+        });
+      });
+
+      // Drag-to-resize hero banner height
+      if (heroResizeHandle) {
+        var resizingBanner = false, resizeStartY = 0, resizeStartH = 520;
+        heroResizeHandle.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          resizingBanner = true;
+          resizeStartY = e.clientY;
+          resizeStartH = state.bannerHeight || 520;
+          heroResizeHandle.setPointerCapture(e.pointerId);
+        });
+        heroResizeHandle.addEventListener('pointermove', function (e) {
+          if (!resizingBanner) return;
+          applyBannerHeight(resizeStartH + (e.clientY - resizeStartY));
+        });
+        heroResizeHandle.addEventListener('pointerup', function () {
+          if (!resizingBanner) return;
+          resizingBanner = false;
+          persistState(false);
+        });
+        heroResizeHandle.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            applyBannerHeight((state.bannerHeight || 520) + 20);
+            persistState(false);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            applyBannerHeight((state.bannerHeight || 520) - 20);
+            persistState(false);
+          }
+        });
+      }
+
+      // Drag-to-relocate on hero banner
+      var dragging = false, startX = 0, startY = 0, offsetX = 0, offsetY = 0;
+      heroTextBox.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button, a, [contenteditable="true"]')) return;
+        dragging = true;
+        startX = e.clientX - offsetX;
+        startY = e.clientY - offsetY;
+        heroTextBox.setPointerCapture(e.pointerId);
+      });
+      heroTextBox.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        offsetX = e.clientX - startX;
+        offsetY = e.clientY - startY;
+        heroTextBox.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px)';
+      });
+      heroTextBox.addEventListener('pointerup', function () {
+        if (!dragging) return;
+        dragging = false;
+        persistState(false);
+      });
+
+      function applyHeroBoxSize(w, h) {
+        var clampedW = Math.max(280, Math.min(960, Math.round(Number(w) || 576)));
+        state.heroBoxWidth = clampedW;
+        if (heroTextBox) heroTextBox.style.width = clampedW + 'px';
+        if (heroBoxWidthSlider) heroBoxWidthSlider.value = String(clampedW);
+        if (heroBoxWidthValue) heroBoxWidthValue.textContent = clampedW + 'px';
+        if (h !== null && h !== undefined && h !== '') {
+          var clampedH = Math.max(180, Math.min(640, Math.round(Number(h))));
+          state.heroBoxHeight = clampedH;
+          if (heroTextBox) heroTextBox.style.minHeight = clampedH + 'px';
+          if (heroBoxHeightSlider) heroBoxHeightSlider.value = String(clampedH);
+          if (heroBoxHeightValue) heroBoxHeightValue.textContent = clampedH + 'px';
+        } else {
+          state.heroBoxHeight = null;
+          if (heroTextBox) heroTextBox.style.minHeight = '';
+          if (heroBoxHeightValue) heroBoxHeightValue.textContent = 'Auto';
+        }
+      }
+
+      var brandTaglineEl = document.getElementById('brandTagline');
+      var taglineFontSizeSlider = document.getElementById('taglineFontSizeSlider');
+      var taglineFontSizeValue = document.getElementById('taglineFontSizeValue');
+
+      function applyTaglineFontSize(sizePx, broadcastChange) {
+        var clamped = Math.max(9, Math.min(24, Math.round(Number(sizePx) || 11)));
+        state.taglineFontSize = clamped;
+        if (brandTaglineEl) brandTaglineEl.style.fontSize = clamped + 'px';
+        if (taglineFontSizeSlider) taglineFontSizeSlider.value = String(clamped);
+        if (taglineFontSizeValue) taglineFontSizeValue.textContent = clamped + 'px';
+        try {
+          localStorage.setItem('rivayah_tagline_size_v1', String(clamped));
+          if (broadcastChange && typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_tagline_channel');
+            bc.postMessage({ size: clamped });
+            bc.close();
+          }
+        } catch (err) {}
+      }
+
+      (function initTaglineSize() {
+        var savedSize = null;
+        try { savedSize = localStorage.getItem('rivayah_tagline_size_v1'); } catch (err) {}
+        applyTaglineFontSize(savedSize || state.taglineFontSize || 11, false);
+      })();
+
+      if (taglineFontSizeSlider) {
+        taglineFontSizeSlider.addEventListener('input', function () {
+          applyTaglineFontSize(taglineFontSizeSlider.value, true);
+          persistState(false);
+        });
+      }
+
+      if (heroBoxWidthSlider) {
+        heroBoxWidthSlider.addEventListener('input', function () {
+          applyHeroBoxSize(heroBoxWidthSlider.value, state.heroBoxHeight);
+          persistState(false);
+        });
+      }
+
+      if (heroBoxHeightSlider) {
+        heroBoxHeightSlider.addEventListener('input', function () {
+          applyHeroBoxSize(state.heroBoxWidth || 576, heroBoxHeightSlider.value);
+          persistState(false);
+        });
+      }
+
+      // Corner drag-to-resize on heroTextBox
+      if (heroTextResizeHandle && heroTextBox) {
+        var resizingBox = false, boxStartX = 0, boxStartY = 0, boxStartW = 576, boxStartH = 260;
+        heroTextResizeHandle.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          resizingBox = true;
+          boxStartX = e.clientX;
+          boxStartY = e.clientY;
+          var rect = heroTextBox.getBoundingClientRect();
+          boxStartW = rect.width;
+          boxStartH = rect.height;
+          heroTextResizeHandle.setPointerCapture(e.pointerId);
+        });
+        heroTextResizeHandle.addEventListener('pointermove', function (e) {
+          if (!resizingBox) return;
+          applyHeroBoxSize(boxStartW + (e.clientX - boxStartX), boxStartH + (e.clientY - boxStartY));
+        });
+        heroTextResizeHandle.addEventListener('pointerup', function () {
+          if (!resizingBox) return;
+          resizingBox = false;
+          persistState(false);
+        });
+      }
+
+      // Independent drag-to-relocate on detached heroCtaBox
+      if (heroCtaBox) {
+        var ctaDragging = false, ctaStartX = 0, ctaStartY = 0, ctaOffsetX = 0, ctaOffsetY = 0;
+        heroCtaBox.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('a, button')) return;
+          ctaDragging = true;
+          ctaStartX = e.clientX - ctaOffsetX;
+          ctaStartY = e.clientY - ctaOffsetY;
+          heroCtaBox.setPointerCapture(e.pointerId);
+        });
+        heroCtaBox.addEventListener('pointermove', function (e) {
+          if (!ctaDragging) return;
+          ctaOffsetX = e.clientX - ctaStartX;
+          ctaOffsetY = e.clientY - ctaStartY;
+          heroCtaBox.style.transform = 'translate(' + ctaOffsetX + 'px, ' + ctaOffsetY + 'px)';
+        });
+        heroCtaBox.addEventListener('pointerup', function () {
+          if (!ctaDragging) return;
+          ctaDragging = false;
+          persistState(false);
+        });
+      }
+
+      var brandLogoImg = document.getElementById('brandLogoImg');
+      var brandWordmark = document.getElementById('brandWordmark');
+      var headerLogoInput = document.getElementById('headerLogoInput');
+      var heroBannerImg = document.getElementById('heroBannerImg');
+      var heroPhotoInput = document.getElementById('heroPhotoInput');
+
+      function broadcastSharedLogo(logoVal) {
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_logo_channel');
+            bc.postMessage({ logoDataUrl: logoVal || null });
+            bc.close();
+          }
+        } catch (err) {}
+      }
+
+      function syncMediaUI() {
+        var sharedLogo = null;
+        try {
+          sharedLogo = localStorage.getItem('rivayah_shared_logo_v1');
+          if (!sharedLogo && state.logoDataUrl) {
+            localStorage.setItem('rivayah_shared_logo_v1', state.logoDataUrl);
+            sharedLogo = state.logoDataUrl;
+            broadcastSharedLogo(sharedLogo);
+          }
+        } catch (err) {}
+        var activeLogo = sharedLogo || state.logoDataUrl;
+        if (activeLogo) {
+          brandLogoImg.src = activeLogo;
+          brandLogoImg.hidden = false;
+          brandWordmark.hidden = true;
+        } else {
+          brandLogoImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCsyv9GVjRGf2ujH6fMbiUkjpKqJ8Tj2G0EZkYGJ3OvZdaA8TQO0jfTuKP_nZgycd1ZD9Ala6o1DnskoidO5zz4Rkiag60Tka4NMnMQwA-PTQBE3aX4H6rNzT9UHy7XaRjLDXKSynAGF_khsUiEm6z8ZxQ6n2Ls9WHVwkRQcoctnkZJWhDEPMyG5DSQl13xGGt_jo4CqrLKnufAPJckDdXU4SReaT1K8N2ejLnOupkgvn-qKYj3';
+          brandLogoImg.hidden = false;
+          brandWordmark.hidden = true;
+        }
+        if (state.heroImage) {
+          heroBannerImg.src = state.heroImage;
+        }
+      }
+
+      if (headerLogoInput) {
+        headerLogoInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            state.logoDataUrl = ev.target.result;
+            try {
+              localStorage.setItem('rivayah_shared_logo_v1', state.logoDataUrl);
+            } catch (err) {}
+            broadcastSharedLogo(state.logoDataUrl);
+            syncMediaUI();
+            persistState(false);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      heroPhotoInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          state.heroImage = ev.target.result;
+          syncMediaUI();
+          persistState(false);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.querySelectorAll('[data-editable]').forEach(function (el) {
+        var key = el.getAttribute('data-editable');
+        if (state.inlineTexts && state.inlineTexts[key]) {
+          el.textContent = state.inlineTexts[key];
+        }
+        bindDirectEditable(el);
+      });
+
+      heroTitleInput.value = state.heroTitle;
+      heroSubtitleInput.value = state.heroSubtitle;
+      heroTitleDisplay.textContent = state.heroTitle;
+      heroSubtitleDisplay.textContent = state.heroSubtitle;
+      if (missionTitleInput) {
+        missionTitleInput.value = state.missionTitle;
+        missionTitleInput.addEventListener('input', function () {
+          state.missionTitle = missionTitleInput.value;
+          if (missionTitleDisplay) missionTitleDisplay.textContent = state.missionTitle;
+          persistState(false);
+        });
+      }
+      if (missionBodyInput) {
+        missionBodyInput.value = state.missionBody;
+        missionBodyInput.addEventListener('input', function () {
+          state.missionBody = missionBodyInput.value;
+          if (missionBodyDisplay) missionBodyDisplay.textContent = state.missionBody;
+          persistState(false);
+        });
+      }
+      if (visionTitleInput) {
+        visionTitleInput.value = state.visionTitle;
+        visionTitleInput.addEventListener('input', function () {
+          state.visionTitle = visionTitleInput.value;
+          if (visionTitleDisplay) visionTitleDisplay.textContent = state.visionTitle;
+          persistState(false);
+        });
+      }
+      if (visionBodyInput) {
+        visionBodyInput.value = state.visionBody;
+        visionBodyInput.addEventListener('input', function () {
+          state.visionBody = visionBodyInput.value;
+          if (visionBodyDisplay) visionBodyDisplay.textContent = state.visionBody;
+          persistState(false);
+        });
+      }
+      if (missionTitleDisplay) missionTitleDisplay.textContent = state.missionTitle;
+      if (missionBodyDisplay) missionBodyDisplay.textContent = state.missionBody;
+      if (visionTitleDisplay) visionTitleDisplay.textContent = state.visionTitle;
+      if (visionBodyDisplay) visionBodyDisplay.textContent = state.visionBody;
+      applyBannerPosition(state.bannerPos);
+      applyBannerHeight(state.bannerHeight || 520);
+      applyHeroBoxSize(state.heroBoxWidth || 576, state.heroBoxHeight);
+      (function initCardSize() {
+        var savedCardSize = null;
+        try { savedCardSize = localStorage.getItem('rivayah_card_size_v1'); } catch (err) {}
+        applyCardSize(savedCardSize || state.cardSize || 'small', false);
+        applyCardAlign(state.cardAlign || 'center');
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_card_size_channel');
+            bc.onmessage = function (ev) {
+              if (ev && ev.data && ev.data.size) {
+                applyCardSize(ev.data.size, false);
+                renderCategories();
+              }
+            };
+          }
+        } catch (err) {}
+      })();
+      syncSwitchUI(autoSaveToggle, autoSaveThumb, state.autoSave);
+      syncSwitchUI(directEditToggle, directEditThumb, state.directEdit);
+      syncMediaUI();
+      renderCategories();
+    })();
+  </script>
+  <!-- Editor Password Access Modal -->
+  <div id="editorPasswordModal" hidden role="dialog" aria-modal="true" aria-labelledby="editorPasswordModalTitle" class="fixed inset-0 z-50 flex items-center justify-center bg-light-primary/60 p-6">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">lock</span>
+          <h3 id="editorPasswordModalTitle" class="font-headline text-[15px] leading-snug sm:text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Editor Access</h3>
+        </div>
+        <button id="closePasswordModalBtn" type="button" aria-label="Close password modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="editorPasswordForm" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Enter Editor Username</span>
+          <input id="editorUsernameUnlockInput" type="text" required placeholder="Enter username" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Enter Editor Password</span>
+          <input id="editorUnlockInput" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+        </label>
+        <p id="editorPasswordError" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">Incorrect username or password. Please try again.</p>
+        <button id="unlockEditorBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-light-primary-container cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span data-design-text-token="label-lg">Unlock Editor</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var AUTH_KEY = 'rivayah_editor_auth_v1';
+      function loadAuth() {
+        try {
+          var raw = localStorage.getItem(AUTH_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return {
+              username: parsed.username || 'rivayah',
+              password: parsed.password || 'rivayah2026',
+              published: typeof parsed.published === 'boolean' ? parsed.published : true
+            };
+          }
+        } catch (e) {}
+        return { username: 'rivayah', password: 'rivayah2026', published: true };
+      }
+      function broadcastAuth(authObj) {
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_auth_channel');
+            bc.postMessage(authObj);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+      function saveAuth(authObj) {
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(authObj)); } catch (e) {}
+        broadcastAuth(authObj);
+      }
+
+      var auth = loadAuth();
+      var sideEditor = document.getElementById('sideEditor');
+      var toggleEditorBtn = document.getElementById('toggleEditorBtn');
+      var publishHideBtn = document.getElementById('publishHideBtn');
+      var manualSaveBtn = document.getElementById('manualSaveBtn');
+      var editorUsernameInput = document.getElementById('editorUsernameInput');
+      var editorPasswordInput = document.getElementById('editorPasswordInput');
+      var passwordModal = document.getElementById('editorPasswordModal');
+      var closePasswordModalBtn = document.getElementById('closePasswordModalBtn');
+      var passwordForm = document.getElementById('editorPasswordForm');
+      var usernameUnlockInput = document.getElementById('editorUsernameUnlockInput');
+      var unlockInput = document.getElementById('editorUnlockInput');
+      var passwordError = document.getElementById('editorPasswordError');
+
+      function syncPublishedState() {
+        if (sideEditor) sideEditor.hidden = auth.published;
+        document.querySelectorAll('[data-edit-control]').forEach(function (el) {
+          el.hidden = auth.published;
+        });
+        if (editorUsernameInput) editorUsernameInput.value = auth.username;
+        if (editorPasswordInput) editorPasswordInput.value = auth.password;
+      }
+
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(function () {
+          if (auth.published) {
+            document.querySelectorAll('[data-edit-control]').forEach(function (el) {
+              if (!el.hidden) el.hidden = true;
+            });
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+      }
+
+      var unlockEditorBtn = document.getElementById('unlockEditorBtn');
+
+      if (toggleEditorBtn) {
+        toggleEditorBtn.addEventListener('click', function (e) {
+          auth = loadAuth();
+          if (auth.published || !sideEditor || sideEditor.hidden) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            if (passwordError) passwordError.hidden = true;
+            if (usernameUnlockInput) usernameUnlockInput.value = '';
+            if (unlockInput) unlockInput.value = '';
+            if (passwordModal) {
+              passwordModal.hidden = false;
+              try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) {}
+            }
+            if (usernameUnlockInput) setTimeout(function () { usernameUnlockInput.focus(); }, 20);
+          } else {
+            syncPublishedState();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) {}
+          }
+        }, true);
+      }
+
+      if (closePasswordModalBtn && passwordModal) {
+        closePasswordModalBtn.addEventListener('click', function () {
+          passwordModal.hidden = true;
+        });
+      }
+
+      function handleUnlock() {
+        var enteredUser = usernameUnlockInput ? usernameUnlockInput.value.trim() : '';
+        var enteredPass = unlockInput ? unlockInput.value.trim() : '';
+        if (enteredUser.toLowerCase() === (auth.username || 'rivayah').toLowerCase() && enteredPass === auth.password) {
+          auth.published = false;
+          saveAuth(auth);
+          if (passwordModal) passwordModal.hidden = true;
+          if (passwordError) passwordError.hidden = true;
+          syncPublishedState();
+          if (sideEditor && sideEditor.scrollIntoView) {
+            sideEditor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          if (passwordError) passwordError.hidden = false;
+        }
+      }
+
+      if (unlockEditorBtn) {
+        unlockEditorBtn.addEventListener('click', handleUnlock);
+      }
+
+      if (usernameUnlockInput) {
+        usernameUnlockInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (unlockInput) unlockInput.focus();
+          }
+        });
+      }
+
+      if (unlockInput) {
+        unlockInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleUnlock();
+          }
+        });
+      }
+
+      if (passwordForm) {
+        passwordForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleUnlock();
+        });
+      }
+
+      if (editorUsernameInput) {
+        editorUsernameInput.addEventListener('input', function () {
+          if (editorUsernameInput.value.trim()) {
+            auth.username = editorUsernameInput.value.trim();
+            saveAuth(auth);
+          }
+        });
+      }
+
+      if (editorPasswordInput) {
+        editorPasswordInput.addEventListener('input', function () {
+          if (editorPasswordInput.value.trim()) {
+            auth.password = editorPasswordInput.value.trim();
+            saveAuth(auth);
+          }
+        });
+      }
+
+      function lockAfterSave() {
+        if (editorUsernameInput && editorUsernameInput.value.trim()) {
+          auth.username = editorUsernameInput.value.trim();
+        }
+        if (editorPasswordInput && editorPasswordInput.value.trim()) {
+          auth.password = editorPasswordInput.value.trim();
+        }
+        auth.published = true;
+        saveAuth(auth);
+        syncPublishedState();
+      }
+
+      if (publishHideBtn) {
+        publishHideBtn.addEventListener('click', lockAfterSave);
+      }
+
+      if (manualSaveBtn) {
+        manualSaveBtn.addEventListener('click', lockAfterSave);
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === AUTH_KEY) {
+          auth = loadAuth();
+          syncPublishedState();
+        }
+      });
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          var authChannel = new BroadcastChannel('rivayah_auth_channel');
+          authChannel.addEventListener('message', function () {
+            auth = loadAuth();
+            syncPublishedState();
+          });
+        }
+      } catch (e) {}
+
+      syncPublishedState();
+    })();
+  </script>
+
+  <!-- Universal Uploaded Image Adjuster Modal (Zoom & Drag) -->
+  <div id="imageAdjustModal" hidden role="dialog" aria-modal="true" aria-labelledby="imageAdjustModalTitle" class="fixed inset-0 z-50 flex items-center justify-center bg-light-primary/60 p-6">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">crop</span>
+          <h3 id="imageAdjustModalTitle" class="font-headline text-[15px] leading-snug sm:text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Adjust Picture</h3>
+        </div>
+        <button id="closeImageAdjustBtn" type="button" aria-label="Cancel image adjustment" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Drag the picture to reposition. Use the slider, buttons, or mouse wheel to zoom in and out.</p>
+
+      <div id="adjustViewport" class="relative w-full h-72 bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none">
+        <img id="adjustPreviewImg" src alt="Adjust upload preview" class="absolute top-1/2 left-1/2 max-w-none pointer-events-none select-none" style="transform: translate(-50%, -50%) translate(0px, 0px) scale(1);">
+        <div class="pointer-events-none absolute inset-0 border border-light-primary/20"></div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="adjustZoomOutBtn" type="button" aria-label="Zoom out" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_out</span>
+        </button>
+        <input id="adjustZoomSlider" type="range" min="0.5" max="3" step="0.05" value="1" aria-label="Zoom level" class="flex-1 accent-light-primary cursor-pointer">
+        <button id="adjustZoomInBtn" type="button" aria-label="Zoom in" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+        </button>
+        <span id="adjustZoomValue" class="font-label text-label-md text-light-on-surface w-12 text-right" data-design-text-token="label-md">100%</span>
+        <button id="adjustResetBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">
+        <button id="adjustUseOriginalBtn" type="button" class="px-4 py-2 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-lg uppercase hover:bg-light-surface-container-low cursor-pointer">Use Original</button>
+        <button id="adjustApplyBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-light-primary-container cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          <span>Apply Picture</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('imageAdjustModal');
+      var viewport = document.getElementById('adjustViewport');
+      var previewImg = document.getElementById('adjustPreviewImg');
+      var zoomSlider = document.getElementById('adjustZoomSlider');
+      var zoomValue = document.getElementById('adjustZoomValue');
+      var zoomOutBtn = document.getElementById('adjustZoomOutBtn');
+      var zoomInBtn = document.getElementById('adjustZoomInBtn');
+      var resetBtn = document.getElementById('adjustResetBtn');
+      var closeBtn = document.getElementById('closeImageAdjustBtn');
+      var useOriginalBtn = document.getElementById('adjustUseOriginalBtn');
+      var applyBtn = document.getElementById('adjustApplyBtn');
+      if (!modal || !viewport || !previewImg) return;
+
+      var pendingInput = null;
+      var pendingFileName = 'adjusted.jpg';
+      var pendingMime = 'image/jpeg';
+      var baseScale = 1;
+      var zoom = 1;
+      var offsetX = 0;
+      var offsetY = 0;
+      var dragging = false;
+      var startX = 0;
+      var startY = 0;
+
+      function updateTransform() {
+        var totalScale = baseScale * zoom;
+        previewImg.style.transform = 'translate(-50%, -50%) translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + totalScale + ')';
+        if (zoomSlider) zoomSlider.value = String(zoom);
+        if (zoomValue) zoomValue.textContent = Math.round(zoom * 100) + '%';
+      }
+
+      function resetView() {
+        zoom = 1;
+        offsetX = 0;
+        offsetY = 0;
+        updateTransform();
+      }
+
+      function openAdjuster(dataUrl, input, fileName) {
+        pendingInput = input;
+        pendingFileName = fileName || 'adjusted.jpg';
+        pendingMime = (input && input.id === 'headerLogoInput') ? 'image/png' : 'image/jpeg';
+        previewImg.onload = function () {
+          var vw = viewport.clientWidth || 460;
+          var vh = viewport.clientHeight || 288;
+          var iw = previewImg.naturalWidth || 1;
+          var ih = previewImg.naturalHeight || 1;
+          baseScale = Math.max(vw / iw, vh / ih);
+          resetView();
+        };
+        previewImg.src = dataUrl;
+        modal.hidden = false;
+      }
+
+      document.addEventListener('change', function (e) {
+        var target = e.target;
+        if (!target || target.tagName !== 'INPUT' || target.type !== 'file') return;
+        if (target.id === 'headerLogoInput') return;
+        if (target._rivayahBypassAdjust) {
+          target._rivayahBypassAdjust = false;
+          return;
+        }
+        var file = target.files && target.files[0];
+        if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          openAdjuster(ev.target.result, target, file.name);
+        };
+        reader.readAsDataURL(file);
+      }, true);
+
+      viewport.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        startX = e.clientX - offsetX;
+        startY = e.clientY - offsetY;
+        if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        offsetX = e.clientX - startX;
+        offsetY = e.clientY - startY;
+        updateTransform();
+      });
+
+      function stopDrag() { dragging = false; }
+      viewport.addEventListener('pointerup', stopDrag);
+      viewport.addEventListener('pointercancel', stopDrag);
+
+      viewport.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var delta = e.deltaY < 0 ? 0.1 : -0.1;
+        zoom = Math.min(3, Math.max(0.5, Math.round((zoom + delta) * 20) / 20));
+        updateTransform();
+      }, { passive: false });
+
+      if (zoomSlider) {
+        zoomSlider.addEventListener('input', function () {
+          zoom = parseFloat(zoomSlider.value) || 1;
+          updateTransform();
+        });
+      }
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+          zoom = Math.max(0.5, Math.round((zoom - 0.15) * 20) / 20);
+          updateTransform();
+        });
+      }
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', function () {
+          zoom = Math.min(3, Math.round((zoom + 0.15) * 20) / 20);
+          updateTransform();
+        });
+      }
+      if (resetBtn) resetBtn.addEventListener('click', resetView);
+
+      function closeModal(clearInput) {
+        modal.hidden = true;
+        if (clearInput && pendingInput) pendingInput.value = '';
+        pendingInput = null;
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(true); });
+
+      if (useOriginalBtn) {
+        useOriginalBtn.addEventListener('click', function () {
+          var target = pendingInput;
+          closeModal(false);
+          if (target) {
+            target._rivayahBypassAdjust = true;
+            target.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+      }
+
+      if (applyBtn) {
+        applyBtn.addEventListener('click', function () {
+          var target = pendingInput;
+          if (!target) { closeModal(false); return; }
+          var vw = viewport.clientWidth || 460;
+          var vh = viewport.clientHeight || 288;
+          var scaleOut = 2;
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(vw * scaleOut);
+          canvas.height = Math.round(vh * scaleOut);
+          var ctx = canvas.getContext('2d');
+          if (pendingMime === 'image/jpeg') {
+            ctx.fillStyle = '#FAF8F5';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          var totalScale = baseScale * zoom;
+          var drawW = (previewImg.naturalWidth || 1) * totalScale * scaleOut;
+          var drawH = (previewImg.naturalHeight || 1) * totalScale * scaleOut;
+          var cx = canvas.width / 2 + offsetX * scaleOut;
+          var cy = canvas.height / 2 + offsetY * scaleOut;
+          ctx.drawImage(previewImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+
+          canvas.toBlob(function (blob) {
+            if (blob && typeof DataTransfer !== 'undefined') {
+              var dt = new DataTransfer();
+              dt.items.add(new File([blob], pendingFileName, { type: pendingMime }));
+              target.files = dt.files;
+            }
+            closeModal(false);
+            target._rivayahBypassAdjust = true;
+            target.dispatchEvent(new Event('change', { bubbles: true }));
+          }, pendingMime, 0.92);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Order Cart Modal (Multi-Item WhatsApp Checkout) -->
+  <div id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartModalTitle" class="fixed inset-0 z-50 flex items-center justify-center bg-light-primary/60 p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">shopping_bag</span>
+          <h3 id="cartModalTitle" class="font-headline text-[15px] leading-snug sm:text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Your Order Cart</h3>
+        </div>
+        <button id="closeCartModalBtn" type="button" aria-label="Close cart" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="cartEmptyState" class="py-8 text-center flex flex-col items-center gap-3">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">shopping_bag</span>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Your cart is empty. Visit the Catalogue and tap &#34;Add to Cart&#34; on any piece to build a single WhatsApp order.</p>
+        <a href="../rivayah-catalogue/RivayahCatalogue.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span>Browse Catalogue</span>
+        </a>
+      </div>
+
+      <div id="cartItemsList" hidden class="flex flex-col gap-3 max-h-[460px] overflow-y-auto" data-stitch-vh="max-h-[460px]===max-h-[45vh]"></div>
+
+      <div id="cartSummary" hidden class="pt-3 border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Total Items</span>
+          <span id="cartTotalItems" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Estimated Total</span>
+          <span id="cartEstimatedTotal" class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">PKR 0</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <button id="clearCartBtn" type="button" class="px-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-sm uppercase hover:bg-light-error-container cursor-pointer">
+            Clear Cart
+          </button>
+          <a id="cartWhatsAppBtn" href="https://wa.me/923112277696" target="_blank" rel="noopener noreferrer" data-whatsapp-link class="sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>Order All on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var CART_KEY = 'rivayah_cart_v1';
+      var cartModal = document.getElementById('cartModal');
+      var closeCartBtn = document.getElementById('closeCartModalBtn');
+      var headerCartBtn = document.getElementById('headerCartBtn');
+      var mobileCartBtn = document.getElementById('mobileCartBtn');
+      var headerCartCount = document.getElementById('headerCartCount');
+      var mobileCartCount = document.getElementById('mobileCartCount');
+      var cartEmptyState = document.getElementById('cartEmptyState');
+      var cartItemsList = document.getElementById('cartItemsList');
+      var cartSummary = document.getElementById('cartSummary');
+      var cartTotalItems = document.getElementById('cartTotalItems');
+      var cartEstimatedTotal = document.getElementById('cartEstimatedTotal');
+      var clearCartBtn = document.getElementById('clearCartBtn');
+      var cartWhatsAppBtn = document.getElementById('cartWhatsAppBtn');
+
+      function loadCart() {
+        try {
+          var raw = localStorage.getItem(CART_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      var cart = loadCart();
+
+      function saveCart() {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            var bc = new BroadcastChannel('rivayah_cart_channel');
+            bc.postMessage(cart);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+
+      function parsePrice(priceStr) {
+        if (!priceStr) return 0;
+        var num = parseInt(String(priceStr).replace(/[^0-9]/g, ''), 10);
+        return isNaN(num) ? 0 : num;
+      }
+
+      function formatPKR(n) {
+        return 'PKR ' + Number(n || 0).toLocaleString('en-US');
+      }
+
+      function buildWhatsAppHref() {
+        if (!cart.length) return 'https://wa.me/923112277696';
+        var lines = ['Assalam-o-Alaikum Rivayah, I would like to place an order:'];
+        var totalQty = 0;
+        var totalAmt = 0;
+        cart.forEach(function (entry, idx) {
+          var qty = entry.qty || 1;
+          totalQty += qty;
+          totalAmt += parsePrice(entry.price) * qty;
+          lines.push((idx + 1) + '. ' + entry.title + ' (' + entry.price + ') x ' + qty);
+        });
+        lines.push('Total Items: ' + totalQty);
+        if (totalAmt > 0) lines.push('Estimated Total: ' + formatPKR(totalAmt));
+        return 'https://wa.me/923112277696?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      function renderCart() {
+        var totalQty = 0;
+        var totalAmt = 0;
+        cart.forEach(function (entry) {
+          var qty = entry.qty || 1;
+          totalQty += qty;
+          totalAmt += parsePrice(entry.price) * qty;
+        });
+
+        if (headerCartCount) headerCartCount.textContent = String(totalQty);
+        if (mobileCartCount) mobileCartCount.textContent = String(totalQty);
+
+        if (!cart.length) {
+          if (cartEmptyState) cartEmptyState.hidden = false;
+          if (cartItemsList) { cartItemsList.hidden = true; cartItemsList.innerHTML = ''; }
+          if (cartSummary) cartSummary.hidden = true;
+          return;
+        }
+
+        if (cartEmptyState) cartEmptyState.hidden = true;
+        if (cartItemsList) {
+          cartItemsList.hidden = false;
+          cartItemsList.innerHTML = '';
+          cart.forEach(function (entry) {
+            var row = document.createElement('div');
+            row.className = 'flex items-center gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant';
+            row.innerHTML =
+              '<img src="' + (entry.image || '') + '" alt="' + entry.title + '" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">' +
+              '<div class="min-w-0 flex-1">' +
+                '<p class="font-headline text-title-md text-light-on-surface truncate">' + entry.title + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + entry.category + ' &bull; ' + entry.price + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" aria-label="Decrease quantity" class="cart-dec-btn inline-flex items-center justify-center w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer">-</button>' +
+                '<span class="font-label text-label-md text-light-on-surface w-6 text-center tabular-nums">' + (entry.qty || 1) + '</span>' +
+                '<button type="button" aria-label="Increase quantity" class="cart-inc-btn inline-flex items-center justify-center w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer">+</button>' +
+                '<button type="button" aria-label="Remove item" class="cart-rem-btn inline-flex items-center justify-center w-7 h-7 rounded-full text-light-error hover:bg-light-error-container cursor-pointer ml-1">' +
+                  '<span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>';
+
+            row.querySelector('.cart-dec-btn').addEventListener('click', function () {
+              if ((entry.qty || 1) > 1) {
+                entry.qty -= 1;
+              } else {
+                cart = cart.filter(function (x) { return x.id !== entry.id; });
+              }
+              saveCart();
+              renderCart();
+            });
+            row.querySelector('.cart-inc-btn').addEventListener('click', function () {
+              entry.qty = (entry.qty || 1) + 1;
+              saveCart();
+              renderCart();
+            });
+            row.querySelector('.cart-rem-btn').addEventListener('click', function () {
+              cart = cart.filter(function (x) { return x.id !== entry.id; });
+              saveCart();
+              renderCart();
+            });
+
+            cartItemsList.appendChild(row);
+          });
+        }
+
+        if (cartSummary) cartSummary.hidden = false;
+        if (cartTotalItems) cartTotalItems.textContent = String(totalQty);
+        if (cartEstimatedTotal) cartEstimatedTotal.textContent = totalAmt > 0 ? formatPKR(totalAmt) : 'Custom Quote';
+        if (cartWhatsAppBtn) cartWhatsAppBtn.setAttribute('href', buildWhatsAppHref());
+      }
+
+      window.rivayahAddToCart = function (item) {
+        var existing = cart.find(function (x) { return x.id === item.id; });
+        if (existing) {
+          existing.qty = (existing.qty || 1) + 1;
+          existing.title = item.title;
+          existing.price = item.price;
+          existing.image = item.image;
+        } else {
+          cart.push({
+            id: item.id,
+            title: item.title,
+            category: item.category,
+            price: item.price,
+            image: item.image,
+            qty: 1
+          });
+        }
+        saveCart();
+        renderCart();
+      };
+
+      function openCart() {
+        cart = loadCart();
+        renderCart();
+        if (cartModal) cartModal.hidden = false;
+      }
+
+      if (headerCartBtn) headerCartBtn.addEventListener('click', openCart);
+      if (mobileCartBtn) mobileCartBtn.addEventListener('click', openCart);
+      if (closeCartBtn && cartModal) {
+        closeCartBtn.addEventListener('click', function () { cartModal.hidden = true; });
+      }
+      if (clearCartBtn) {
+        clearCartBtn.addEventListener('click', function () {
+          cart = [];
+          saveCart();
+          renderCart();
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === CART_KEY) {
+          cart = loadCart();
+          renderCart();
+        }
+      });
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          var cartBc = new BroadcastChannel('rivayah_cart_channel');
+          cartBc.addEventListener('message', function () {
+            cart = loadCart();
+            renderCart();
+          });
+        }
+      } catch (e) {}
+
+      renderCart();
+    })();
+  </script>
+
+  <script data-rivayah-font-manager>
+    (function () {
+      var SCALE_KEY = "rivayah_font_scale_v1";
+      var INLINE_KEY = "rivayah_inline_fonts_v1";
+      var pageScope = (location.pathname.split("/").pop() || "page").replace(/\.html$/i, "");
+
+      function loadScale() {
+        try {
+          var raw = localStorage.getItem(SCALE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            return {
+              heading: Math.max(80, Math.min(140, Number(p.heading) || 100)),
+              body: Math.max(80, Math.min(140, Number(p.body) || 100))
+            };
+          }
+        } catch (e) {}
+        return { heading: 100, body: 100 };
+      }
+
+      function loadInlineFonts() {
+        try {
+          var raw = localStorage.getItem(INLINE_KEY);
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+      }
+
+      var scale = loadScale();
+      var inlineFonts = loadInlineFonts();
+
+      function saveScale(broadcast) {
+        try {
+          localStorage.setItem(SCALE_KEY, JSON.stringify(scale));
+          if (broadcast && typeof BroadcastChannel !== "undefined") {
+            var bc = new BroadcastChannel("rivayah_font_scale_channel");
+            bc.postMessage(scale);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+
+      function saveInlineFonts() {
+        try { localStorage.setItem(INLINE_KEY, JSON.stringify(inlineFonts)); } catch (e) {}
+      }
+
+      function getInlineKey(el) {
+        var k = el.getAttribute("data-editable") || el.id;
+        return k ? pageScope + ":" + k : null;
+      }
+
+      function applyAllFontSizes() {
+        var mainEl = document.querySelector("main") || document.body;
+        if (!mainEl) return;
+
+        var headings = mainEl.querySelectorAll("h1, h2, h3, .font-headline");
+        headings.forEach(function (el) {
+          if (!el.dataset.rivayahBasePx) {
+            el.dataset.rivayahBasePx = String(parseFloat(getComputedStyle(el).fontSize) || 24);
+          }
+          var iKey = getInlineKey(el);
+          if (iKey && inlineFonts[iKey]) {
+            el.style.fontSize = inlineFonts[iKey] + "px";
+          } else if (scale.heading !== 100) {
+            el.style.fontSize = Math.round(parseFloat(el.dataset.rivayahBasePx) * (scale.heading / 100) * 10) / 10 + "px";
+          } else {
+            el.style.fontSize = "";
+          }
+        });
+
+        var bodies = mainEl.querySelectorAll("p, li, .font-body, [data-editable]:not(h1):not(h2):not(h3)");
+        bodies.forEach(function (el) {
+          if (el.matches("h1, h2, h3, .font-headline")) return;
+          if (!el.dataset.rivayahBasePx) {
+            el.dataset.rivayahBasePx = String(parseFloat(getComputedStyle(el).fontSize) || 14);
+          }
+          var iKey = getInlineKey(el);
+          if (iKey && inlineFonts[iKey]) {
+            el.style.fontSize = inlineFonts[iKey] + "px";
+          } else if (scale.body !== 100) {
+            el.style.fontSize = Math.round(parseFloat(el.dataset.rivayahBasePx) * (scale.body / 100) * 10) / 10 + "px";
+          } else {
+            el.style.fontSize = "";
+          }
+        });
+
+        var hSlider = document.getElementById("headingScaleSlider");
+        var hVal = document.getElementById("headingScaleValue");
+        var bSlider = document.getElementById("bodyScaleSlider");
+        var bVal = document.getElementById("bodyScaleValue");
+        if (hSlider) hSlider.value = String(scale.heading);
+        if (hVal) hVal.textContent = scale.heading + "%";
+        if (bSlider) bSlider.value = String(scale.body);
+        if (bVal) bVal.textContent = scale.body + "%";
+      }
+
+      var hSlider = document.getElementById("headingScaleSlider");
+      var bSlider = document.getElementById("bodyScaleSlider");
+      var resetBtn = document.getElementById("resetFontScaleBtn");
+
+      if (hSlider) {
+        hSlider.addEventListener("input", function () {
+          scale.heading = Number(hSlider.value) || 100;
+          applyAllFontSizes();
+          saveScale(true);
+        });
+      }
+      if (bSlider) {
+        bSlider.addEventListener("input", function () {
+          scale.body = Number(bSlider.value) || 100;
+          applyAllFontSizes();
+          saveScale(true);
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          scale = { heading: 100, body: 100 };
+          Object.keys(inlineFonts).forEach(function (k) {
+            if (k.indexOf(pageScope + ":") === 0) delete inlineFonts[k];
+          });
+          saveInlineFonts();
+          applyAllFontSizes();
+          saveScale(true);
+        });
+      }
+
+      // Floating Direct On-Page Edit Font Size Toolbar
+      var toolbar = document.createElement("div");
+      toolbar.id = "rivayahInlineFontBar";
+      toolbar.hidden = true;
+      toolbar.className = "fixed z-50 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-primary text-light-on-primary shadow-lg border border-light-outline-variant";
+      toolbar.innerHTML =
+        "<span class=\"font-label text-[10px] uppercase tracking-wider opacity-75 pr-1\">Font</span>" +
+        "<button type=\"button\" data-font-act=\"dec\" class=\"w-6 h-6 rounded-full bg-light-surface-container-lowest/15 hover:bg-light-surface-container-lowest/25 font-label text-xs cursor-pointer\">A-</button>" +
+        "<span id=\"rivayahInlineFontSizeLabel\" class=\"font-label text-[11px] min-w-[34px] text-center\">16px</span>" +
+        "<button type=\"button\" data-font-act=\"inc\" class=\"w-6 h-6 rounded-full bg-light-surface-container-lowest/15 hover:bg-light-surface-container-lowest/25 font-label text-xs cursor-pointer\">A+</button>" +
+        "<button type=\"button\" data-font-act=\"reset\" class=\"px-2 py-0.5 rounded-full bg-light-surface-container-lowest/15 hover:bg-light-surface-container-lowest/25 font-label text-[10px] uppercase cursor-pointer\">Reset</button>";
+      document.body.appendChild(toolbar);
+
+      var activeEditable = null;
+      var sizeLabel = document.getElementById("rivayahInlineFontSizeLabel");
+
+      function positionToolbar(el) {
+        if (!el) return;
+        var rect = el.getBoundingClientRect();
+        var top = Math.max(8, rect.top - 42);
+        var left = Math.max(8, Math.min(window.innerWidth - 220, rect.left));
+        toolbar.style.top = top + "px";
+        toolbar.style.left = left + "px";
+        var curPx = Math.round(parseFloat(getComputedStyle(el).fontSize) || 16);
+        if (sizeLabel) sizeLabel.textContent = curPx + "px";
+      }
+
+      toolbar.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+      });
+
+      toolbar.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-font-act]");
+        if (!btn || !activeEditable) return;
+        var act = btn.getAttribute("data-font-act");
+        var iKey = getInlineKey(activeEditable);
+        var curPx = Math.round(parseFloat(getComputedStyle(activeEditable).fontSize) || 16);
+        if (act === "dec") curPx = Math.max(10, curPx - 2);
+        if (act === "inc") curPx = Math.min(72, curPx + 2);
+        if (act === "reset") {
+          if (iKey) delete inlineFonts[iKey];
+          activeEditable.style.fontSize = "";
+          applyAllFontSizes();
+        } else {
+          if (iKey) inlineFonts[iKey] = curPx;
+          activeEditable.style.fontSize = curPx + "px";
+        }
+        saveInlineFonts();
+        positionToolbar(activeEditable);
+      });
+
+      document.addEventListener("focusin", function (e) {
+        var el = e.target.closest("[data-editable][contenteditable=\"true\"]");
+        if (!el) return;
+        activeEditable = el;
+        toolbar.hidden = false;
+        positionToolbar(el);
+      });
+
+      document.addEventListener("focusout", function () {
+        setTimeout(function () {
+          var ae = document.activeElement;
+          if (ae && (toolbar.contains(ae) || ae.closest("[data-editable][contenteditable=\"true\"]"))) return;
+          toolbar.hidden = true;
+          activeEditable = null;
+        }, 120);
+      });
+
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          var bc = new BroadcastChannel("rivayah_font_scale_channel");
+          bc.onmessage = function (ev) {
+            if (ev && ev.data) {
+              scale.heading = Number(ev.data.heading) || 100;
+              scale.body = Number(ev.data.body) || 100;
+              applyAllFontSizes();
+            }
+          };
+        }
+      } catch (e) {}
+
+      // Re-apply after dynamic grids render
+      var mainNode = document.querySelector("main");
+      if (mainNode && typeof MutationObserver !== "undefined") {
+        var obs = new MutationObserver(function () { applyAllFontSizes(); });
+        obs.observe(mainNode, { childList: true, subtree: true });
+      }
+      applyAllFontSizes();
+    })();
+  </script>
+  <script data-rivayah-nav-labels-sync>
+    (function () {
+      var KEY = "rivayah_shared_nav_labels_v1";
+      var CONTACT_KEY = "rivayah_shared_nav_contact_v1";
+      var ACTIVE_KEY = "rivayah_shared_active_pages_v1";
+      var CH = "rivayah_nav_labels_channel";
+      var CONTACT_CH = "rivayah_nav_contact_channel";
+      var ACTIVE_CH = "rivayah_active_pages_channel";
+      var DEFAULTS = {
+        home: "Home",
+        about: "About Us",
+        catalogue: "Catalogue",
+        services: "Services",
+        gallery: "Gallery",
+        contact: "Contact & Orders"
+      };
+      var DEFAULT_ACTIVE = {
+        home: true,
+        about: true,
+        catalogue: true,
+        services: false,
+        gallery: false,
+        contact: true
+      };
+      var PAGE_FILES = {
+        home: "../rivayah-home/RivayahHome.html",
+        about: "../rivayah-about/RivayahAbout.html",
+        catalogue: "../rivayah-catalogue/RivayahCatalogue.html",
+        services: "../rivayah-services/RivayahServices.html",
+        gallery: "../rivayah-gallery/RivayahGallery.html",
+        contact: "../rivayah-contact/RivayahContact.html"
+      };
+      var ORDER = [
+        { key: "home", label: "Home Page" },
+        { key: "about", label: "About Page" },
+        { key: "catalogue", label: "Catalogue Page" },
+        { key: "services", label: "Services Page" },
+        { key: "gallery", label: "Gallery Page" },
+        { key: "contact", label: "Contact Page" }
+      ];
+
+      function getPageKeyForLink(a) {
+        if (!a) return null;
+        if (a.hasAttribute("data-nav-contact")) return "contact";
+        var dp = a.getAttribute("data-page");
+        if (dp && DEFAULTS[dp]) return dp;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("RivayahHome") !== -1) return "home";
+        if (href.indexOf("RivayahAbout") !== -1) return "about";
+        if (href.indexOf("RivayahCatalogue") !== -1) return "catalogue";
+        if (href.indexOf("RivayahServices") !== -1) return "services";
+        if (href.indexOf("RivayahGallery") !== -1) return "gallery";
+        if (href.indexOf("RivayahContact") !== -1) return "contact";
+        return null;
+      }
+
+      function getCurrentPageKey() {
+        var nav = document.querySelector('nav[aria-label="Main navigation"]') || document.querySelector("nav");
+        if (nav) {
+          var links = nav.querySelectorAll("a");
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            if (a.getAttribute("aria-current") === "page" || a.classList.contains("border-light-primary")) {
+              var k = getPageKeyForLink(a);
+              if (k) return k;
+            }
+          }
+        }
+        var loc = (window.location && window.location.href) || "";
+        if (loc.indexOf("RivayahHome") !== -1) return "home";
+        if (loc.indexOf("RivayahAbout") !== -1) return "about";
+        if (loc.indexOf("RivayahCatalogue") !== -1) return "catalogue";
+        if (loc.indexOf("RivayahServices") !== -1) return "services";
+        if (loc.indexOf("RivayahGallery") !== -1) return "gallery";
+        if (loc.indexOf("RivayahContact") !== -1) return "contact";
+        return null;
+      }
+
+      function isEditorMode() {
+        var se = document.getElementById("sideEditor");
+        return !!(se && !se.hidden);
+      }
+
+      function loadLabels() {
+        var out = Object.assign({}, DEFAULTS);
+        try {
+          var raw = localStorage.getItem(KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              Object.keys(DEFAULTS).forEach(function (k) {
+                if (typeof parsed[k] === "string" && parsed[k].trim()) {
+                  out[k] = parsed[k].trim();
+                }
+              });
+            }
+          }
+          var legacyContact = localStorage.getItem(CONTACT_KEY);
+          if (legacyContact && legacyContact.trim() && (!raw || !JSON.parse(raw).contact)) {
+            out.contact = legacyContact.trim();
+          }
+        } catch (e) {}
+        return out;
+      }
+
+      function loadActive() {
+        var out = Object.assign({}, DEFAULT_ACTIVE);
+        try {
+          var raw = localStorage.getItem(ACTIVE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              Object.keys(DEFAULT_ACTIVE).forEach(function (k) {
+                if (typeof parsed[k] === "boolean") {
+                  out[k] = parsed[k];
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        return out;
+      }
+
+      function applyLabelsToNav(labels) {
+        var nav = document.querySelector('nav[aria-label="Main navigation"]') || document.querySelector("nav");
+        if (!nav) return;
+        var activeKey = null;
+        nav.querySelectorAll("a").forEach(function (a) {
+          var k = getPageKeyForLink(a);
+          if (!k) return;
+          a.textContent = labels[k] || DEFAULTS[k];
+          if (a.getAttribute("aria-current") === "page" || a.classList.contains("border-light-primary")) {
+            activeKey = k;
+          }
+        });
+        if (activeKey) {
+          var mobileLabel = nav.querySelector('span[data-design-text-token="label-md"]');
+          if (mobileLabel) {
+            mobileLabel.textContent = labels[activeKey] || DEFAULTS[activeKey];
+          }
+        }
+        document.querySelectorAll("[data-nav-label-input]").forEach(function (inp) {
+          var k = inp.getAttribute("data-nav-label-input");
+          if (k && document.activeElement !== inp) {
+            inp.value = labels[k] || DEFAULTS[k];
+          }
+        });
+      }
+
+      function applyActivePages(activeMap, labels) {
+        var nav = document.querySelector('nav[aria-label="Main navigation"]') || document.querySelector("nav");
+        if (nav) {
+          nav.querySelectorAll("a").forEach(function (a) {
+            var k = getPageKeyForLink(a);
+            if (!k) return;
+            var isActive = activeMap[k] !== false;
+            var target = (a.parentElement && a.parentElement.tagName === "LI") ? a.parentElement : a;
+            target.hidden = !isActive;
+            target.style.display = isActive ? "" : "none";
+          });
+        }
+
+        document.querySelectorAll("[data-page-active-toggle]").forEach(function (btn) {
+          var k = btn.getAttribute("data-page-active-toggle");
+          var isActive = activeMap[k] !== false;
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          btn.textContent = isActive ? "Active" : "Hidden";
+          btn.className = isActive
+            ? "px-2.5 py-0.5 rounded-full font-label text-label-sm uppercase tracking-wider border border-light-primary bg-light-primary text-light-on-primary cursor-pointer transition-colors"
+            : "px-2.5 py-0.5 rounded-full font-label text-label-sm uppercase tracking-wider border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant cursor-pointer transition-colors";
+        });
+
+        var curKey = getCurrentPageKey();
+        var curActive = !curKey || activeMap[curKey] !== false;
+        var editorOpen = isEditorMode();
+        var mainEl = document.querySelector("main");
+        var notice = document.getElementById("rivayahPageUnavailableNotice");
+        var banner = document.getElementById("rivayahPageHiddenEditorBanner");
+
+        if (!curActive && !editorOpen) {
+          if (mainEl) mainEl.style.display = "none";
+          if (banner) banner.hidden = true;
+          if (!notice && mainEl && mainEl.parentNode) {
+            notice = document.createElement("section");
+            notice.id = "rivayahPageUnavailableNotice";
+            notice.className = "min-h-[60vh] flex flex-col items-center justify-center px-6 py-20 text-center bg-light-surface";
+            mainEl.parentNode.insertBefore(notice, mainEl);
+          }
+          if (notice) {
+            var firstActive = ORDER.find(function (o) { return activeMap[o.key] !== false; }) || ORDER[0];
+            var firstLabel = (labels && labels[firstActive.key]) || DEFAULTS[firstActive.key];
+            var firstHref = PAGE_FILES[firstActive.key] || "../rivayah-home/RivayahHome.html";
+            notice.innerHTML =
+              '<p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant mb-2">Page Unavailable</p>' +
+              '<h1 class="font-headline text-display-sm text-light-on-surface mb-3">This page is currently hidden</h1>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant max-w-md mb-6">This section has been temporarily deactivated by the store owner. Please visit one of our active pages.</p>' +
+              '<a href="' + firstHref + '" data-page="' + firstActive.key + '" class="inline-flex items-center gap-2 px-6 py-3 bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider rounded-sm hover:bg-light-primary-container transition-colors">Go to ' + firstLabel + '</a>';
+            notice.hidden = false;
+          }
+        } else if (!curActive && editorOpen) {
+          if (mainEl) mainEl.style.display = "";
+          if (notice) notice.hidden = true;
+          if (!banner && mainEl && mainEl.parentNode) {
+            banner = document.createElement("div");
+            banner.id = "rivayahPageHiddenEditorBanner";
+            banner.className = "bg-light-surface-container border-b border-light-outline-variant px-4 py-2.5 text-center font-label text-label-sm text-light-on-surface-variant";
+            banner.textContent = "Owner Preview: This page is currently hidden from visitors. Set it to Active in Navigation & Pages to publish.";
+            mainEl.parentNode.insertBefore(banner, mainEl);
+          }
+          if (banner) banner.hidden = false;
+        } else {
+          if (mainEl) mainEl.style.display = "";
+          if (notice) notice.hidden = true;
+          if (banner) banner.hidden = true;
+        }
+      }
+
+      function saveAndBroadcast(labels) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(labels));
+          localStorage.setItem(CONTACT_KEY, labels.contact || DEFAULTS.contact);
+        } catch (e) {}
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            var bc = new BroadcastChannel(CH);
+            bc.postMessage(labels);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+
+      function saveActiveAndBroadcast(activeMap) {
+        try {
+          localStorage.setItem(ACTIVE_KEY, JSON.stringify(activeMap));
+        } catch (e) {}
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            var bc = new BroadcastChannel(ACTIVE_CH);
+            bc.postMessage(activeMap);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+
+      function injectEditorSection() {
+        if (document.getElementById("navLabelsEditorSection")) return;
+        var slider = document.getElementById("headingScaleSlider");
+        var fontSection = slider ? slider.closest("section") : null;
+        if (!fontSection || !fontSection.parentNode) return;
+
+        var sec = document.createElement("section");
+        sec.id = "navLabelsEditorSection";
+        sec.className = "flex flex-col gap-2.5 pb-5 border-b border-light-outline-variant";
+
+        var labels = loadLabels();
+        var activeMap = loadActive();
+        var fieldsHtml = ORDER.map(function (item) {
+          var val = (labels[item.key] || DEFAULTS[item.key]).replace(/"/g, "&quot;");
+          var isActive = activeMap[item.key] !== false;
+          var btnCls = isActive
+            ? "px-2.5 py-0.5 rounded-full font-label text-label-sm uppercase tracking-wider border border-light-primary bg-light-primary text-light-on-primary cursor-pointer transition-colors"
+            : "px-2.5 py-0.5 rounded-full font-label text-label-sm uppercase tracking-wider border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant cursor-pointer transition-colors";
+          return (
+            '<div class="flex flex-col gap-1.5 p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">' + item.label + '</span>' +
+                '<button type="button" data-page-active-toggle="' + item.key + '" aria-pressed="' + (isActive ? "true" : "false") + '" class="' + btnCls + '">' + (isActive ? "Active" : "Hidden") + '</button>' +
+              '</div>' +
+              '<input type="text" data-nav-label-input="' + item.key + '" value="' + val + '" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-0">' +
+            '</div>'
+          );
+        }).join("");
+
+        sec.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<h3 class="font-label text-label-lg uppercase text-light-on-surface" data-design-text-token="label-lg">Navigation &amp; Pages</h3>' +
+            '<button id="resetNavLabelsBtn" type="button" class="font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary underline-offset-4 hover:underline cursor-pointer">Reset</button>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">Rename navigation links or toggle pages Active / Hidden for visitors.</p>' +
+          '<div class="grid grid-cols-1 gap-2">' + fieldsHtml + '</div>';
+
+        fontSection.parentNode.insertBefore(sec, fontSection.nextSibling);
+
+        sec.querySelectorAll("[data-nav-label-input]").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var k = inp.getAttribute("data-nav-label-input");
+            var current = loadLabels();
+            var nextVal = inp.value.trim() || DEFAULTS[k];
+            current[k] = nextVal;
+            applyLabelsToNav(current);
+            applyActivePages(loadActive(), current);
+            saveAndBroadcast(current);
+          });
+        });
+
+        sec.querySelectorAll("[data-page-active-toggle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var k = btn.getAttribute("data-page-active-toggle");
+            var current = loadActive();
+            var currentlyActive = current[k] !== false;
+            if (currentlyActive) {
+              var activeCount = ORDER.filter(function (o) { return current[o.key] !== false; }).length;
+              if (activeCount <= 1) return;
+            }
+            current[k] = !currentlyActive;
+            applyActivePages(current, loadLabels());
+            saveActiveAndBroadcast(current);
+          });
+        });
+
+        var resetBtn = sec.querySelector("#resetNavLabelsBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            var fresh = Object.assign({}, DEFAULTS);
+            var freshActive = Object.assign({}, DEFAULT_ACTIVE);
+            applyLabelsToNav(fresh);
+            applyActivePages(freshActive, fresh);
+            saveAndBroadcast(fresh);
+            saveActiveAndBroadcast(freshActive);
+          });
+        }
+      }
+
+      function observeEditorVisibility() {
+        var se = document.getElementById("sideEditor");
+        if (!se || typeof MutationObserver === "undefined") return;
+        var obs = new MutationObserver(function () {
+          applyActivePages(loadActive(), loadLabels());
+        });
+        obs.observe(se, { attributes: true, attributeFilter: ["hidden"] });
+      }
+
+      var initial = loadLabels();
+      var initialActive = loadActive();
+      applyLabelsToNav(initial);
+      applyActivePages(initialActive, initial);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          injectEditorSection();
+          observeEditorVisibility();
+          var lbls = loadLabels();
+          applyLabelsToNav(lbls);
+          applyActivePages(loadActive(), lbls);
+        });
+      } else {
+        injectEditorSection();
+        observeEditorVisibility();
+        var lbls = loadLabels();
+        applyLabelsToNav(lbls);
+        applyActivePages(loadActive(), lbls);
+      }
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === KEY || e.key === CONTACT_KEY) {
+          var next = loadLabels();
+          if (e.key === CONTACT_KEY && e.newValue && e.newValue.trim()) {
+            next.contact = e.newValue.trim();
+          }
+          applyLabelsToNav(next);
+          applyActivePages(loadActive(), next);
+        } else if (e.key === ACTIVE_KEY) {
+          applyActivePages(loadActive(), loadLabels());
+        }
+      });
+
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          var bcListen = new BroadcastChannel(CH);
+          bcListen.onmessage = function (ev) {
+            if (ev && ev.data && typeof ev.data === "object") {
+              applyLabelsToNav(ev.data);
+              applyActivePages(loadActive(), ev.data);
+            }
+          };
+          var contactListen = new BroadcastChannel(CONTACT_CH);
+          contactListen.onmessage = function (ev) {
+            if (typeof ev.data === "string" && ev.data.trim()) {
+              var next = loadLabels();
+              next.contact = ev.data.trim();
+              try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (err) {}
+              applyLabelsToNav(next);
+              applyActivePages(loadActive(), next);
+            }
+          };
+          var activeListen = new BroadcastChannel(ACTIVE_CH);
+          activeListen.onmessage = function (ev) {
+            if (ev && ev.data && typeof ev.data === "object") {
+              applyActivePages(ev.data, loadLabels());
+            }
+          };
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script data-rivayah-direct-edit-guard>
+    (function () {
+      function disableDirectEditIfPanelClosed() {
+        var se = document.getElementById("sideEditor");
+        if (!se || !se.hidden) return;
+        var dt = document.getElementById("directEditToggle");
+        if (dt && dt.getAttribute("aria-checked") === "true") {
+          dt.click();
+        }
+        document.querySelectorAll('[data-editable][contenteditable="true"]').forEach(function (el) {
+          el.removeAttribute("contenteditable");
+          el.classList.remove("outline-dashed", "outline-1", "outline-light-outline-variant", "hover:outline-light-primary", "focus:outline-light-primary");
+        });
+        var bar = document.getElementById("rivayahInlineFontBar");
+        if (bar) bar.hidden = true;
+      }
+      function initGuard() {
+        var se = document.getElementById("sideEditor");
+        if (!se) return;
+        disableDirectEditIfPanelClosed();
+        if (typeof MutationObserver !== "undefined") {
+          var obs = new MutationObserver(disableDirectEditIfPanelClosed);
+          obs.observe(se, { attributes: true, attributeFilter: ["hidden"] });
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initGuard);
+      } else {
+        initGuard();
+      }
+    })();
+  </script>
+
+
+</body></html>
